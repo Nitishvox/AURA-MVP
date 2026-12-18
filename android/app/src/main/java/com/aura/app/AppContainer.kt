@@ -11,6 +11,9 @@ class AppContainer(context: Context) {
     val database: AuraDatabase = AuraDatabase.get(context)
     val repository: AuraRepository = AuraRepository(database)
     val tokenStore: TokenStore = TokenStore(context)
-    val apiClient: AuraApiClient = AuraApiClient { tokenStore.getToken() }
+    val apiClient: AuraApiClient = AuraApiClient(
+        tokenProvider = { tokenStore.getToken() },
+        clientSecretProvider = { tokenStore.getServerKey() },
+    )
     val syncManager: SyncManager = SyncManager(repository, apiClient, tokenStore)
 }

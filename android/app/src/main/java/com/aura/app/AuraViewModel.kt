@@ -18,6 +18,7 @@ import com.aura.core.database.HydrationPrefsEntity
 import com.aura.core.database.SyncReceipt
 import com.aura.core.network.ApiException
 import com.aura.core.network.AssistantAction
+import com.aura.core.network.AuraApiClient
 import com.aura.core.network.AuthSession
 import com.aura.core.notifications.ReminderScheduler
 import java.time.OffsetDateTime
@@ -48,6 +49,7 @@ class AuraViewModel(private val container: AppContainer) : ViewModel() {
         AuraUiState(
             signedIn = tokenStore.isSignedIn(),
             userEmail = tokenStore.getEmail(),
+            serverKeySet = tokenStore.hasServerKey(),
             voiceRepliesEnabled = uiPrefs.getBoolean("voice_replies", true),
         )
     )
@@ -195,16 +197,51 @@ class AuraViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     fun setServerUrl(url: String) {
-        val clean = url.trim().trimEnd('/')
-        if (!Regex("^https?://[^\\s/]+.*$").matches(clean)) {
-            _state.update { it.copy(syncMessage = "Enter a valid http:// or https:// server URL.") }
+        val clean = AuraApiClient.normalizeUrl(url)
+        if (clean == null) {
+            _state.update { it.copy(syncMessage = "Enter a valid server URL, for example https://your-app.vercel.app") }
             return
         }
         viewModelScope.launch {
             repo.updateProfile { it.copy(serverUrl = clean) }
             api.setBaseUrl(clean)
-            _state.update { it.copy(syncMessage = "Server URL saved. Use Sync now to test the connection.") }
+            _state.update { it.copy(serverUrl = clean, syncMessage = "Server URL saved. Tap Test connection to check it.") }
             if (_state.value.signedIn) scheduleQuickSync()
+        }
+    }
+
+    fun setServerKey(key: String) {
+        val clean = key.trim()
+        if (clean.length < 24) {
+            _state.update { it.copy(syncMessage = "The server access key is too short. Paste the full key from your server setup.") }
+            return
+        }
+        tokenStore.saveServerKey(clean)
+        _state.update { it.copy(serverKeySet = true, syncMessage = "Server access key saved on this device. Tap Test connection.") }
+    }
+
+    fun clearServerKey() {
+        tokenStore.clearServerKey()
+        _state.update { it.copy(serverKeySet = false, syncMessage = "Server access key removed.") }
+    }
+
+    fun testConnection() {
+        if (_state.value.syncBusy) return
+        _state.update { it.copy(syncBusy = true, syncMessage = "Checking the server…") }
+        viewModelScope.launch {
+            api.setBaseUrl(_state.value.serverUrl)
+            val reachable = api.health()
+            _state.update {
+                it.copy(
+                    syncBusy = false,
+                    syncMessage = if (reachable) {
+                        "Server is reachable. " + if (it.serverKeySet) "Access key is saved on this device." else "No access key is saved yet."
+                    } else {
+                        "Could not reach the server. Check the URL and your internet connection."
+                    },
+                )
+            }
+            if (reachable && _state.value.signedIn) scheduleQuickSync()
         }
     }
 

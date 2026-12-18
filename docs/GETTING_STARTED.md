@@ -1,5 +1,7 @@
 # Getting started
 
+> To deploy the backend on Vercel (FastAPI with signed and encrypted app requests), see [deploy/vercel/README.md](../deploy/vercel/README.md).
+
 ## Requirements
 - Python 3.11+ (tested on 3.13)
 - Rust toolchain (stable)

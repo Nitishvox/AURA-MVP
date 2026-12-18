@@ -82,8 +82,26 @@ class TokenStore(context: Context) {
 
     fun isSignedIn(): Boolean = getToken() != null
 
+    /** Saves the server access key encrypted with the Keystore. It is never shown again. */
+    fun saveServerKey(key: String) {
+        val encrypted = encrypt(key.trim())
+        prefs.edit().putString(KEY_SERVER, encrypted).apply()
+    }
+
+    fun getServerKey(): String? {
+        val encrypted = prefs.getString(KEY_SERVER, null) ?: return null
+        return decrypt(encrypted)?.takeIf { it.isNotBlank() }
+    }
+
+    fun hasServerKey(): Boolean = getServerKey() != null
+
+    fun clearServerKey() {
+        prefs.edit().remove(KEY_SERVER).apply()
+    }
+
+    /** Clears the sign-in session only. The saved server access key stays on this device. */
     fun clear() {
-        prefs.edit().clear().apply()
+        prefs.edit().remove(KEY_TOKEN).remove(KEY_EMAIL).remove(KEY_NAME).remove(KEY_EXPIRES).apply()
     }
 
     companion object {
@@ -93,5 +111,6 @@ class TokenStore(context: Context) {
         private const val KEY_EMAIL = "email"
         private const val KEY_NAME = "name"
         private const val KEY_EXPIRES = "expires_at"
+        private const val KEY_SERVER = "server_access_key"
     }
 }

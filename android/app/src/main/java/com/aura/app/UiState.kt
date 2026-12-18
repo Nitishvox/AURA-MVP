@@ -19,6 +19,7 @@ data class AuraUiState(
     val name: String = "Alex",
     val themeMode: String = "dark",
     val serverUrl: String = "http://10.0.2.2:8000",
+    val serverKeySet: Boolean = false,
     val lastSyncAt: Long? = null,
     // Local logs for the current day/week
     val waterLogs: List<WaterLogItem> = emptyList(),

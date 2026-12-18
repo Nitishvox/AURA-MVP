@@ -4,7 +4,7 @@
 Provide a South Indian catalogue for Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana covering breakfast, lunch, dinner, snacks, beverages, homemade and restaurant dishes. Each record carries regional names, category, serving unit/grams, calories, protein, carbohydrates, fat, fibre, image, source, recipe and confidence. Support voice/text logging, photo logging, corrections, recipes and restaurants. Never present estimates as exact.
 
 ## Implemented
-- `data/foods/south_indian_foods.json`: 63 dishes with regions, aliases, regional names, meal types, serving sizes, macros, source, confidence `estimate` and recipes. Values are AURA prototype estimates informed by reference ranges (ICMR-NIN IFCT 2017; USDA FoodData Central) and must be reviewed before production use.
+- `data/foods/south_indian_foods.json`: 100 dishes with regions, aliases, regional names, meal types, serving sizes, macros, source, confidence `estimate` and recipes. Coverage includes Tamil Nadu, Kerala, Karnataka, Andhra Pradesh and Telangana breakfasts, rice dishes, curries, poriyals, snacks, sweets and beverages. Values are AURA prototype estimates informed by reference ranges (ICMR-NIN IFCT 2017; USDA FoodData Central) and must be reviewed before production use.
 - `scripts/build_food_catalog.py` generates backend seed rows; `scripts/generate_android_food_catalog.py` generates offline `FoodCatalog.kt`.
 - Backend: `food_items`, `food_recipes`, `food_recipe_ingredients`, `food_logs`, `restaurants` tables; `/api/v1/food/search`; `log_food` tool with gram/quantity scaling, calorie/macro calculation, meal inference and estimates disclaimer; Food Agent parser for "I ate 2 idlis for breakfast" and nutrition lookups.
 - Android `FoodScreen`:

@@ -56,6 +56,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -106,6 +108,7 @@ fun AssistantScreen(
     val context = LocalContext.current
     val listState = rememberLazyListState()
     val voice = remember { VoiceController(context) }
+    val inputFocus = remember { FocusRequester() }
     DisposableEffect(Unit) { onDispose { voice.shutdown() } }
 
     var input by rememberSaveable { mutableStateOf("") }
@@ -141,19 +144,25 @@ fun AssistantScreen(
 
     var launchRecognizer: () -> Unit = {}
     val speechLauncher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()
+        val spoken = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+            ?.firstOrNull { !it.isNullOrBlank() }
         if (result.resultCode == Activity.RESULT_OK && !spoken.isNullOrBlank()) {
+            voiceHint = null
             submit(spoken)
         } else {
             voiceState = VoiceState.IDLE
-            voiceHint = "Voice input was cancelled or not recognised. You can type instead."
+            voiceHint = "Voice input was cancelled or not recognised. Tap Type instead or write below."
         }
     }
     launchRecognizer = {
+        // Speech is converted to text by the phone's recognition service, then sent as a normal message.
         val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, "en-IN")
+            putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "en-IN")
             putExtra(RecognizerIntent.EXTRA_PROMPT, "Speak to AURA")
+            putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
+            putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.packageName)
         }
         try {
             speechLauncher.launch(intent)
@@ -161,7 +170,12 @@ fun AssistantScreen(
             voiceHint = null
         } catch (_: Exception) {
             voiceState = VoiceState.IDLE
-            voiceHint = "Voice input is not available on this device. Type your message instead."
+            voiceHint = "No speech recognition service is available. Tap Type instead or write your message below."
+            try {
+                inputFocus.requestFocus()
+            } catch (_: Exception) {
+                // The input field may not be attached yet; the user can still tap it.
+            }
         }
     }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -329,7 +343,7 @@ fun AssistantScreen(
                         GlassSurface(modifier = Modifier.widthIn(max = 330.dp)) {
                             Column(modifier = Modifier.padding(14.dp)) {
                                 Text(
-                                    "Hi, I'm AURA. Tell me what you did today, ask for a summary, or ask me to plan your day. " +
+                                    "Hi, I'm AURA. Tap the mic to speak or write below. Tell me what you did today, ask for a summary, or ask me to plan your day. " +
                                         "I only save actions you clearly ask for.",
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.onSurface,
@@ -389,13 +403,36 @@ fun AssistantScreen(
             }
         }
 
-        if (voiceHint != null) {
-            Text(
-                voiceHint ?: "",
-                style = MaterialTheme.typography.bodySmall,
-                color = extras.amber,
-                modifier = Modifier.padding(horizontal = 22.dp, vertical = 4.dp),
-            )
+        val currentHint = voiceHint
+        if (currentHint != null) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(start = 22.dp, end = 16.dp, top = 2.dp, bottom = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    currentHint,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = extras.amber,
+                    modifier = Modifier.weight(1f),
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    "Type instead",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = extras.mint,
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .clickable {
+                            voiceHint = null
+                            try {
+                                inputFocus.requestFocus()
+                            } catch (_: Exception) {
+                                // The text field below is always available to tap.
+                            }
+                        }
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                )
+            }
         }
 
         Row(
@@ -407,8 +444,8 @@ fun AssistantScreen(
                     AuraTextField(
                         value = input,
                         onValueChange = { input = it.take(1500) },
-                        placeholder = "Ask AURA anything…",
-                        modifier = Modifier.weight(1f),
+                        placeholder = "Type a message or tap the mic…",
+                        modifier = Modifier.weight(1f).focusRequester(inputFocus),
                         singleLine = false,
                         imeAction = ImeAction.Send,
                         onImeAction = { submit(input) },

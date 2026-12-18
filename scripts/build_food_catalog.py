@@ -87,6 +87,43 @@ puliyogare|Puliyogare|rice|KA,TN|b,l,d|1 bowl|180|290|5.0|46.0|10.0|3.0|tamarind
 ragi-mudde|Ragi Mudde|staple|KA|b,l,d|1 ball|150|180|4.0|38.0|1.0|5.0|finger millet ball,ragi ball|Cook finger millet flour in water until firm. Shape into balls.
 kerala-veg-stew|Kerala Vegetable Stew|curry|KL|b,l,d|1 bowl|200|190|3.5|14.0|13.0|3.0|ishtu,veg stew|Simmer vegetables in coconut milk with ginger, green chilli and whole spices.
 chicken-65|Chicken 65|starter|ALL|s,d|100 g|100|280|22.0|14.0|15.0|1.0|chicken sixty five|Marinate chicken with chilli, ginger and curd. Deep-fry and toss with curry leaves.
+mysore-masala-dosa|Mysore Masala Dosa|breakfast|KA|b,s|1 dosa|200|430|8.0|54.0|20.0|3.5|mysore dose,karnataka masala dosa|Spread dosa batter. Smear red chilli-garlic chutney, add potato masala and cook with ghee.
+neer-dosa|Neer Dosa|breakfast|KA,KL|b,d|3 pieces|150|180|3.0|36.0|2.0|1.0|neer dose,rice lace dosa|Grind soaked rice with water into a thin batter. Swirl on a hot griddle and steam.
+set-dosa|Set Dosa|breakfast|KA,TN,AP|b|3 pieces|180|290|7.0|46.0|8.0|2.0|set dose,sponge dosa|Ferment rice and poha batter. Cook small thick dosas on a griddle.
+onion-uttapam|Onion Uttapam|breakfast|ALL|b,s|1 piece|120|220|5.5|34.0|6.5|2.0|uthappam,uttapa|Pour thick fermented batter on a griddle. Top with onion, green chilli and coriander. Cook both sides.
+rava-uttapam|Rava Uttapam|breakfast|ALL|b,s|1 piece|110|230|5.0|32.0|9.0|1.5|semolina uttapam,rava uthappam|Mix semolina, curd, onion and green chilli. Cook small thick pancakes with oil.
+kuzhi-paniyaram|Kuzhi Paniyaram|breakfast|TN,KL|b,s|6 pieces|150|270|6.0|38.0|10.0|2.5|paniyaram,kuzhi appam|Pour fermented dosa batter into a paniyaram pan with tempered onion and curry leaves. Fry until golden.
+adai|Adai|breakfast|TN|b,l|1 piece|100|210|9.0|30.0|6.0|4.0|adai dosa,lentil pancake|Grind rice with mixed dals and red chilli. Cook thick adai on a griddle with oil.
+sakkarai-pongal|Sakkarai Pongal|sweet|TN,KA,AP|b,s|1 bowl|150|330|5.0|52.0|11.0|2.0|sweet pongal,jaggery pongal|Cook rice and moong dal. Add jaggery syrup, ghee, cardamom and cashew tempering.
+kothu-parotta|Kothu Parotta|main|TN|b,l,d,s|1 plate|250|520|14.0|58.0|25.0|2.5|kothu porotta,parotta kothu|Shred cooked parotta and toss on a hot griddle with onion, tomato, egg or vegetables and salna gravy.
+mutton-kuzhambu|Mutton Kuzhambu|curry|TN|b,l,d|1 bowl|200|340|26.0|8.0|22.0|1.5|mutton curry,goat curry|Cook mutton with onion, tomato, ginger, garlic and roasted spice masala.
+meen-kuzhambu|Meen Kuzhambu|curry|TN|b,l,d|1 bowl|200|230|24.0|7.0|12.0|1.5|fish kuzhambu,fish curry|Cook fish pieces in tamarind, tomato and spice gravy with curry leaves.
+vada-curry|Vada Curry|curry|TN|b,l,d|1 bowl|180|290|8.0|22.0|18.0|2.5|vadai curry|Steam or lightly fry lentil vadas. Simmer them in onion-tomato masala gravy.
+mor-kuzhambu|Mor Kuzhambu|curry|TN|b,l,d|1 bowl|150|130|4.0|11.0|8.0|2.5|more kuzhambu,buttermilk curry|Simmer vegetables in spiced curd and coconut paste. Temper with mustard and curry leaves.
+beans-poriyal|Beans Poriyal|side|TN|b,l,d|1 bowl|100|95|2.5|8.0|6.0|3.5|beans curry,beans palya|Stir-fry chopped beans with grated coconut, green chilli and mustard tempering.
+keerai-kootu|Keerai Kootu|side|TN|b,l,d|1 bowl|150|140|6.0|14.0|6.0|5.0|spinach kootu,greens kootu|Cook greens with moong dal and coconut-cumin paste. Temper with mustard and curry leaves.
+ennai-kathirikai|Ennai Kathirikai Kuzhambu|curry|TN|b,l,d|1 bowl|150|190|3.0|14.0|14.0|4.0|stuffed brinjal curry,kathirikai kuzhambu|Stuff small brinjals with spice powder. Simmer in sesame oil, tamarind and jaggery gravy.
+paruppu-vadai|Paruppu Vadai|snack|TN,AP|b,s|2 pieces|60|150|6.0|15.0|7.0|2.5|amai vadai,chana dal vada|Coarsely grind chana dal with onion, curry leaves and chilli. Shape and deep-fry.
+mysore-bonda|Mysore Bonda|snack|KA,TN|b,s|2 pieces|80|190|4.0|24.0|9.0|1.5|bonda,mangalore bonda|Mix curd with flour, coconut, green chilli and ginger. Deep-fry small round bondas.
+sundal|Chana Sundal|snack|ALL|s|1 bowl|120|190|9.0|26.0|6.0|6.0|chickpea sundal,kadalai sundal|Boil chickpeas. Toss with mustard, curry leaves, coconut and green chilli tempering.
+coconut-rice|Coconut Rice|rice|ALL|b,l,d|1 bowl|180|320|5.0|46.0|12.0|2.0|thengai sadam,kobbari annam|Toss cooked rice with grated coconut, mustard, curry leaves, peanuts and turmeric tempering.
+andhra-pulihora|Andhra Pulihora|rice|AP,TG|b,l,d|1 bowl|180|290|5.0|47.0|9.0|2.5|chintapandu pulihora,pulihora rice|Mix cooked rice with tamarind paste, turmeric, peanuts and mustard tempering.
+gutti-vankaya-kura|Gutti Vankaya Kura|curry|AP,TG|b,l,d|1 bowl|180|230|5.0|14.0|16.0|5.0|stuffed brinjal curry,andhra gutti vankaya|Stuff small brinjals with peanut-sesame masala. Cook in a tangy tamarind gravy.
+andhra-chicken-curry|Andhra Chicken Curry|curry|AP,TG|b,l,d|1 bowl|200|320|27.0|8.0|20.0|1.5|kodi kura,chicken iguru|Cook chicken with onion, tomato, ginger, garlic, red chilli and curry leaves.
+gongura-mutton|Gongura Mutton|curry|AP,TG|b,l,d|1 bowl|200|350|27.0|8.0|23.0|2.5|sorrel mutton,pulicha mutton|Slow-cook mutton with sorrel leaves, green chilli, onion and spice masala.
+chepala-pulusu|Chepala Pulusu|curry|AP,TG|b,l,d|1 bowl|200|240|24.0|8.0|13.0|1.5|andhra fish pulusu,fish curry|Simmer fish in tamarind, onion, tomato and chilli gravy.
+hyderabadi-chicken-biryani|Hyderabadi Chicken Biryani|rice|TG,AP|b,l,d|1 plate|300|520|28.0|58.0|19.0|2.5|chicken dum biryani,hyderabadi biryani|Layer marinated chicken and partly cooked basmati rice with saffron and herbs. Cook on low dum heat.
+hyderabadi-veg-biryani|Hyderabadi Veg Biryani|rice|TG,AP|b,l,d|1 plate|300|450|9.0|64.0|16.0|4.5|vegetable dum biryani,veg biryani|Layer vegetables and curd marinade with basmati rice, saffron and fried onion. Cook on dum.
+haleem|Hyderabadi Haleem|main|TG|b,l,d|1 bowl|200|340|22.0|30.0|14.0|3.0|hyderabadi haleem,gosht haleem|Slow-cook mutton or chicken with broken wheat, moong dal and spices. Pound to a smooth thick consistency.
+mirchi-ka-salan|Mirchi Ka Salan|curry|TG,AP|b,l,d|1 bowl|150|210|3.5|16.0|15.0|3.5|chilli salan,mirchi salan|Simmer whole green chillies in peanut-sesame masala with tamarind and curd.
+bagara-baingan|Bagara Baingan|curry|TG,AP|b,l,d|1 bowl|180|240|4.5|15.0|18.0|5.5|hyderabadi baingan,stuffed eggplant|Stuff small brinjals with peanut-sesame-coconut masala. Simmer in tamarind gravy.
+sarva-pindi|Sarva Pindi|breakfast|TG|b,s|1 piece|100|210|5.0|28.0|9.0|2.5|tapala roti,ginnappa rotte|Mix rice flour with chana dal, green chilli, onion and curry leaves. Pat into a pan and cook crisp.
+kerala-fish-molee|Kerala Fish Molee|curry|KL|b,l,d|1 bowl|200|260|24.0|8.0|15.0|1.5|fish molee,fish stew|Simmer fish in coconut milk with onion, tomato, ginger, green chilli and turmeric.
+erissery|Erissery|curry|KL|b,l,d|1 bowl|150|190|5.0|18.0|11.0|4.5|mathanga erissery,pumpkin curry|Cook pumpkin and cowpea with coconut-cumin paste. Temper with mustard and coconut.
+olan|Olan|side|KL|b,l,d|1 bowl|150|120|2.0|8.0|9.0|3.0|kerala olan,ash gourd curry|Simmer ash gourd and cowpea in thin coconut milk with green chilli and curry leaves.
+pulissery|Pulissery|curry|KL|b,l,d|1 bowl|150|140|4.0|12.0|8.0|2.0|mor kuzhambu,moru curry|Simmer vegetables in turmeric water. Add coconut-cumin paste and curd. Temper with mustard.
+palada-payasam|Palada Payasam|sweet|KL|s|1 bowl|150|290|5.0|42.0|11.0|1.0|palada pradhaman,rice ada kheer|Cook rice ada in milk and water until soft. Sweeten with sugar and finish with ghee and cardamom.
+jigarthanda|Jigarthanda|beverage|TN|s,dr|1 glass|250|230|5.0|32.0|9.0|1.0|madurai jigarthanda,cold almond drink|Layer chilled milk, almond gum, sarsaparilla syrup and ice cream in a tall glass.
 """
 
 # Native-script names for well-known dishes. Other items repeat the English name.
@@ -114,6 +151,12 @@ REGIONAL_NAMES = {
     "lemon-rice": {"ta": "எலுமிச்சை சாதம்", "ml": "നാരങ്ങ സാദം", "kn": "ಚಿತ್ರಾನ್ನ", "te": "నిమ్మకాయ అన్నం"},
     "kadala-curry": {"ta": "கடலை கறி", "ml": "കടല കറി", "kn": "ಕಡಲೆ ಕಾಳು ಸಾರು", "te": "శనగల కూర"},
     "gongura-pachadi": {"ta": "புளிச்ச கீரை", "ml": "പുളിച്ചീര", "kn": "ಗೊಂಗುರ ಪಚ್ಚಡಿ", "te": "గోంగూర పచ్చడి"},
+    "mysore-masala-dosa": {"ta": "மைசூர் மசால் தோசை", "ml": "മൈസൂർ മസാല ദോശ", "kn": "ಮೈಸೂರು ಮಸಾಲೆ ದೋಸೆ", "te": "మైసూర్ మసాలా దోస"},
+    "neer-dosa": {"ta": "நீர் தோசை", "ml": "നീർദോശ", "kn": "ನೀರ್ ದೋಸೆ", "te": "నీరు దోసె"},
+    "kothu-parotta": {"ta": "கொத்து பரோட்டா", "ml": "കൊത്തു പൊറോട്ട", "kn": "ಕೊತ್ತು ಪರೋಟ", "te": "కొత్తు పరోటా"},
+    "hyderabadi-chicken-biryani": {"ta": "ஹைதராபாதி சிக்கன் பிரியாணி", "ml": "ഹൈദരാബാദി ചിക്കൻ ബിരിയാണി", "kn": "ಹೈದರಾಬಾದ್ ಚಿಕನ್ ಬಿರಿಯಾನಿ", "te": "హైదరాబాదీ చికెన్ బిరియానీ"},
+    "haleem": {"ta": "ஹலீம்", "ml": "ഹലീം", "kn": "ಹಲೀಮ್", "te": "హలీమ్"},
+    "palada-payasam": {"ta": "பாலடா பாயாசம்", "ml": "പാലട പായസം", "kn": "ಪಾಲಡಾ ಪಾಯಸ", "te": "పాలడా పాయసం"},
 }
 
 

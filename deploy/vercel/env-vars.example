@@ -1,0 +1,19 @@
+# Copy these names into Vercel Project Settings > Environment Variables.
+# Real values are in deploy/vercel/SECRETS.local.md (ignored by git).
+# Placeholder values only; never commit real secrets.
+
+AURA_ENV=production
+AURA_ENABLE_DOCS=false
+AURA_LOG_LEVEL=INFO
+AURA_DATABASE_PATH=/tmp/aura.db
+AURA_JWT_SECRET=replace-with-a-long-random-secret
+AURA_VAULT_PASSPHRASE=replace-with-a-long-random-passphrase
+AURA_CLIENT_SECRET=replace-with-the-app-access-key-at-least-24-chars
+AURA_ALLOW_ORIGINS=*
+
+# Optional provider keys (or add them to the Vercel env for this version)
+GROQ_API_KEY=
+AURA_GROQ_MODEL=openai/gpt-oss-120b
+INWORLD_API_KEY=
+AURA_INWORLD_MODEL=inworld-tts-2-flash
+TAVILY_API_KEY=

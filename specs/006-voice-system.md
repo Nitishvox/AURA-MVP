@@ -1,7 +1,7 @@
 # 006 — Voice system
 
 ## Input
-Android speech recognition via `RecognizerIntent` (`ACTION_RECOGNIZE_SPEECH`) in `AssistantScreen`, started by the voice button. `RECORD_AUDIO` permission is requested at runtime. If recognition is unavailable or fails, a hint is shown and the user can type instead. No continuous background recording exists. The voice button uses a custom microphone glyph with a pulse ring that reflects the current state.
+Android speech recognition via `RecognizerIntent` (`ACTION_RECOGNIZE_SPEECH`) in `AssistantScreen`, started by the voice button. It requests `en-IN`, up to 3 results, and the first non-blank recognised text is sent as the user message. `RECORD_AUDIO` permission is requested at runtime. The same screen always has a text field, so the user can write messages instead of speaking. If recognition is cancelled, fails or no speech service is installed, a hint is shown with a "Type instead" action that focuses the text field. No continuous background recording exists. The voice button uses a custom microphone glyph with a pulse ring that reflects the current state.
 
 ## Output
 1. Android splits the reply into short chunks (500 characters or less, at sentence or word boundaries) and sends each chunk to `POST /api/v1/voice/tts` when signed in.

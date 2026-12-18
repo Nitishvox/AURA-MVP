@@ -21,12 +21,15 @@ import org.json.JSONObject
  * Small HTTP client built on HttpURLConnection. All calls run on Dispatchers.IO.
  * Tokens are read from the provided provider and sent only in the Authorization header.
  */
-class AuraApiClient(private val tokenProvider: () -> String?) {
+class AuraApiClient(
+    private val tokenProvider: () -> String?,
+    private val clientSecretProvider: () -> String? = { null },
+) {
     @Volatile
     private var baseUrl: String = DEFAULT_BASE_URL
 
     fun setBaseUrl(raw: String) {
-        baseUrl = raw.trim().trimEnd('/').ifBlank { DEFAULT_BASE_URL }
+        baseUrl = normalizeUrl(raw) ?: DEFAULT_BASE_URL
     }
 
     private fun request(
@@ -41,26 +44,65 @@ class AuraApiClient(private val tokenProvider: () -> String?) {
         } catch (_: Exception) {
             throw ApiException(0, "The server URL is not valid. Check Settings.")
         }
+        val methodUpper = method.uppercase()
+        val signedPath = url.path.ifBlank { "/" } + if (url.query != null) "?${url.query}" else ""
+        val plaintext = body?.toString()?.toByteArray(Charsets.UTF_8) ?: ByteArray(0)
+        val secret = clientSecretProvider()?.trim().orEmpty()
+        val security = if (secret.isNotEmpty()) RequestSecurity(secret) else null
+        val timestamp = System.currentTimeMillis() / 1000
+        val nonce = security?.newNonce().orEmpty()
+        val encrypted = security != null && body != null
+        val payload: ByteArray = if (security != null && body != null) {
+            security.encryptRequest(methodUpper, signedPath, timestamp, nonce, plaintext)
+        } else {
+            plaintext
+        }
         val connection = (url.openConnection() as HttpURLConnection).apply {
-            requestMethod = method
+            requestMethod = methodUpper
             connectTimeout = 10_000
             readTimeout = readTimeoutMs
             setRequestProperty("Accept", "application/json")
             if (auth) {
                 tokenProvider()?.let { setRequestProperty("Authorization", "Bearer $it") }
             }
+            if (security != null) {
+                // Signed requests prove this call came from the AURA app. The server rejects unsigned calls.
+                setRequestProperty("X-Aura-Timestamp", timestamp.toString())
+                setRequestProperty("X-Aura-Nonce", nonce)
+                setRequestProperty(
+                    "X-Aura-Signature",
+                    security.signature(methodUpper, signedPath, timestamp, nonce, if (encrypted) payload else plaintext),
+                )
+                setRequestProperty("X-Aura-Accept-Encrypted", "1")
+                if (encrypted) setRequestProperty("X-Aura-Encrypted", "1")
+            }
             if (body != null) {
                 doOutput = true
-                setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                setRequestProperty(
+                    "Content-Type",
+                    if (encrypted) "application/octet-stream" else "application/json; charset=utf-8",
+                )
             }
         }
         try {
             if (body != null) {
-                connection.outputStream.use { it.write(body.toString().toByteArray(Charsets.UTF_8)) }
+                connection.outputStream.use { it.write(payload) }
             }
             val code = connection.responseCode
             val stream = if (code in 200..299) connection.inputStream else connection.errorStream
-            val text = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
+            val rawBytes = stream?.use { it.readBytes() } ?: ByteArray(0)
+            val text = if (connection.getHeaderField("X-Aura-Encrypted") == "1") {
+                if (security == null) {
+                    throw ApiException(code, "The server sent an encrypted reply. Add the server access key in Settings.")
+                }
+                try {
+                    String(security.decryptResponse(methodUpper, signedPath, timestamp, nonce, rawBytes), Charsets.UTF_8)
+                } catch (_: Exception) {
+                    throw ApiException(0, "Could not decrypt the server reply. Check the server access key in Settings.")
+                }
+            } else {
+                String(rawBytes, Charsets.UTF_8)
+            }
             if (code !in 200..299) {
                 throw ApiException(code, errorMessage(code, text))
             }
@@ -322,6 +364,22 @@ class AuraApiClient(private val tokenProvider: () -> String?) {
 
     companion object {
         const val DEFAULT_BASE_URL = "http://10.0.2.2:8000"
+
+        /** Accepts a bare host such as your-app.vercel.app and adds https://. Returns null when invalid. */
+        fun normalizeUrl(raw: String): String? {
+            var clean = raw.trim()
+            if (clean.isEmpty() || clean.any { it.isWhitespace() }) return null
+            if (!clean.startsWith("http://", ignoreCase = true) && !clean.startsWith("https://", ignoreCase = true)) {
+                clean = "https://$clean"
+            }
+            clean = clean.trimEnd('/')
+            return try {
+                val uri = java.net.URI(clean)
+                if (uri.scheme?.lowercase() !in setOf("http", "https") || uri.host.isNullOrBlank()) null else clean
+            } catch (_: Exception) {
+                null
+            }
+        }
     }
 }
 

@@ -50,6 +50,7 @@ fun SettingsScreen(
     name: String,
     themeMode: String,
     serverUrl: String,
+    serverKeySet: Boolean,
     signedIn: Boolean,
     userEmail: String?,
     syncLabel: String,
@@ -64,6 +65,9 @@ fun SettingsScreen(
     onRename: (String) -> Unit,
     onThemeChange: (String) -> Unit,
     onServerUrlChange: (String) -> Unit,
+    onServerKeyChange: (String) -> Unit,
+    onClearServerKey: () -> Unit,
+    onTestConnection: () -> Unit,
     onRegister: (email: String, password: String, name: String) -> Unit,
     onLogin: (email: String, password: String) -> Unit,
     onSignOut: () -> Unit,
@@ -76,6 +80,7 @@ fun SettingsScreen(
     val extras = AuraTheme.extras
     var nameText by remember(name) { mutableStateOf(name) }
     var urlText by remember(serverUrl) { mutableStateOf(serverUrl) }
+    var serverKeyText by rememberSaveable { mutableStateOf("") }
     var authMode by rememberSaveable { mutableStateOf("Sign in") }
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
@@ -132,7 +137,7 @@ fun SettingsScreen(
                     AuraTextField(
                         value = urlText,
                         onValueChange = { urlText = it.take(200) },
-                        placeholder = "http://10.0.2.2:8000",
+                        placeholder = "https://your-app.vercel.app",
                         label = "AURA server URL",
                         keyboardType = KeyboardType.Uri,
                         modifier = Modifier.fillMaxWidth(),
@@ -145,11 +150,61 @@ fun SettingsScreen(
                             enabled = urlText.trim() != serverUrl && urlText.trim().isNotEmpty(),
                             accent = extras.blue,
                         )
-                        Text(
-                            "Use HTTPS for a real device. Cleartext HTTP is allowed only for 10.0.2.2 / localhost during development.",
-                            style = MaterialTheme.typography.bodySmall, color = extras.muted, modifier = Modifier.weight(1f),
+                        SecondaryButton(
+                            text = if (syncBusy) "Checking…" else "Test connection",
+                            onClick = onTestConnection,
+                            enabled = !syncBusy && urlText.isNotBlank(),
+                            accent = extras.mint,
                         )
                     }
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "Paste your Vercel URL (HTTPS is added if you omit it). Emulator only: http://10.0.2.2:8000. Cleartext HTTP is allowed only for 10.0.2.2 / localhost during development.",
+                        style = MaterialTheme.typography.bodySmall, color = extras.muted,
+                    )
+                    Spacer(Modifier.height(14.dp))
+                    Text("Server access key", style = MaterialTheme.typography.labelMedium, color = extras.muted)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        if (serverKeySet) "Access key saved on this device. Requests are signed and encrypted."
+                        else "No access key saved. Add the key from your server setup if the server asks for one.",
+                        style = MaterialTheme.typography.bodySmall, color = if (serverKeySet) extras.mint else extras.muted,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    AuraTextField(
+                        value = serverKeyText,
+                        onValueChange = { serverKeyText = it.trim().take(256) },
+                        placeholder = "Paste the AURA_CLIENT_SECRET value",
+                        label = "Access key (write-only)",
+                        keyboardType = KeyboardType.Password,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth(),
+                        imeAction = ImeAction.Done,
+                        onImeAction = {
+                            if (serverKeyText.trim().length >= 24) {
+                                onServerKeyChange(serverKeyText)
+                                serverKeyText = ""
+                            }
+                        },
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        SecondaryButton(
+                            text = "Save key",
+                            onClick = {
+                                onServerKeyChange(serverKeyText)
+                                serverKeyText = ""
+                            },
+                            enabled = serverKeyText.trim().length >= 24,
+                            accent = extras.mint,
+                        )
+                        if (serverKeySet) SecondaryButton(text = "Remove key", onClick = onClearServerKey, accent = extras.muted)
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "The key is stored encrypted with Android Keystore and is never shown again. Each request is signed with HMAC-SHA256 and its body is sealed with AES-256-GCM.",
+                        style = MaterialTheme.typography.bodySmall, color = extras.muted,
+                    )
                     Spacer(Modifier.height(10.dp))
                     Text(
                         if (signedIn) "Signed in as ${userEmail ?: "your account"}" else "Not signed in. Local logging works on this device without an account.",

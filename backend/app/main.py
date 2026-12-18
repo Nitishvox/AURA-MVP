@@ -15,6 +15,7 @@ from app.config import Settings
 from app.database.migrations import run_migrations
 from app.database.seed import seed_reference_data
 from app.orchestration.supervisor import Supervisor
+from app.security.requests import RequestSecurityMiddleware
 
 logger = logging.getLogger("aura.http")
 
@@ -36,7 +37,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         seed_reference_data(resolved)
         app.state.settings = resolved
         app.state.supervisor = Supervisor(resolved)
-        logger.info(json.dumps({"event": "startup", "service": "aura-backend", "env": resolved.env}))
+        if resolved.serverless:
+            logger.warning(json.dumps({
+                "event": "ephemeral_storage",
+                "message": "Serverless storage is temporary. Accounts and logs reset when the instance restarts.",
+            }))
+        logger.info(json.dumps({
+            "event": "startup", "service": "aura-backend", "env": resolved.env,
+            "request_protection": "signed+encrypted" if resolved.client_secret else "open",
+        }))
         yield
 
     app = FastAPI(
@@ -56,7 +65,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_origins=origins,
         allow_credentials=False,
         allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", "Idempotency-Key"],
+        allow_headers=[
+            "Authorization", "Content-Type", "Idempotency-Key", "X-Aura-Timestamp", "X-Aura-Nonce",
+            "X-Aura-Signature", "X-Aura-Encrypted", "X-Aura-Accept-Encrypted",
+        ],
     )
 
     @app.middleware("http")
@@ -74,6 +86,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Cache-Control"] = "no-store"
         return response
+
+    if resolved.client_secret:
+        # Outermost middleware: rejects unsigned calls before any body parsing or route work.
+        app.add_middleware(
+            RequestSecurityMiddleware,
+            secret=resolved.client_secret,
+            skew_seconds=resolved.request_clock_skew_seconds,
+        )
 
     app.include_router(health_routes.router)
     prefix = "/api/v1"

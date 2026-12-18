@@ -4,6 +4,10 @@
 !.env.example
 *.pem
 *.key
+# Local Vercel deployment secrets and CLI state (never commit)
+deploy/vercel/SECRETS.local.md
+deploy/vercel/*.local
+.vercel/
 
 # Python
 __pycache__/

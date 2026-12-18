@@ -2,6 +2,7 @@
 validated tools through the gateway and persist the conversation."""
 from __future__ import annotations
 
+import json
 import logging
 import re
 import sqlite3
@@ -183,7 +184,9 @@ class Supervisor:
                 notice = "The AI service failed, so the built-in assistant handled this request."
 
         results: list[dict] = []
+        agent_names: list[str] = []
         if llm_payload is not None:
+            agent_names = ["supervisor"]
             results = await self._execute_llm_actions(conn, user, llm_payload["actions"], gateway, seed)
             action_messages = [r["message"] for r in results if r.get("message")]
             reply = llm_payload["reply"].strip()
@@ -191,46 +194,86 @@ class Supervisor:
             if extras:
                 reply = reply + "\n\n" + "\n".join(extras)
         else:
-            plan: AgentPlan | None = None
-            chosen = None
+            # Local orchestration: understand -> plan for every matching specialist -> dedupe
+            # tool actions -> execute through the guarded gateway -> combine replies.
             normalized = normalize_text(message)
+            candidates: list[tuple] = []
+            seen_plans: set[tuple] = set()
+
+            def add_candidate(agent, candidate_plan: AgentPlan | None) -> None:
+                if candidate_plan is None:
+                    return
+                key = (
+                    candidate_plan.intent,
+                    tuple(
+                        (action.tool, json.dumps(action.args, sort_keys=True, default=str))
+                        for action in candidate_plan.actions
+                    ),
+                )
+                if key in seen_plans:
+                    return
+                seen_plans.add(key)
+                candidates.append((agent, candidate_plan))
+
             for agent in self.local_order:
+                if len(candidates) >= 3:
+                    break
                 candidate = await agent.understand(message, context)
                 if candidate is not None:
-                    chosen = agent
-                    plan = await agent.plan(candidate, context)
-                    break
-            if plan is None and re.search(r"\b(?:summary|overview|daily report|how am i doing)\b", normalized):
-                chosen = self.agents["analytics_agent"]
-                plan = await chosen.plan(
+                    add_candidate(agent, await agent.plan(candidate, context))
+            if re.search(r"\b(?:summary|overview|daily report|how am i doing)\b", normalized):
+                analytics = self.agents["analytics_agent"]
+                add_candidate(analytics, await analytics.plan(
                     AgentPlan(intent="daily_summary", actions=[ProposedAction("get_daily_summary", {})]), context
-                )
-            if plan is None or chosen is None:
+                ))
+            candidates = candidates[:3]
+            agent_names = [agent.name for agent, _ in candidates]
+            if not candidates:
                 compact = normalized.strip(" ?!.")
                 if compact in {"hi", "hello", "hey", "namaste", "hi aura", "hello aura", "good morning", "good afternoon", "good evening"}:
                     reply = self._greeting(user.get("name", "there"))
                 else:
                     reply = FALLBACK_REPLY
             else:
-                actions = await chosen.propose_actions(plan)
-                results = await chosen.execute(actions, gateway, f"{seed}:local") if actions else []
-                await chosen.evaluate(results)
-                if plan.reply_direct:
-                    reply = plan.reply_direct
-                elif actions:
-                    pieces = [r.get("message", "") for r in results if r.get("message")]
-                    if plan.reply_hint and results and all(r.get("ok") for r in results):
-                        pieces.append(plan.reply_hint)
-                    reply = " ".join(piece for piece in pieces if piece).strip() or "I could not complete that request."
-                else:
-                    reply = FALLBACK_REPLY
+                pieces: list[str] = []
+                executed: set[str] = set()
+                for agent_index, (agent, plan) in enumerate(candidates):
+                    actions = await agent.propose_actions(plan)
+                    unique_actions: list[ProposedAction] = []
+                    for action in actions:
+                        marker = f"{action.tool}:{json.dumps(action.args, sort_keys=True, default=str)}"
+                        if marker in executed:
+                            continue
+                        executed.add(marker)
+                        unique_actions.append(action)
+                    if not unique_actions:
+                        if plan.reply_direct:
+                            pieces.append(plan.reply_direct)
+                        continue
+                    agent_results = await agent.execute(unique_actions, gateway, f"{seed}:local{agent_index}")
+                    await agent.evaluate(agent_results)
+                    results.extend(agent_results)
+                    if plan.reply_direct:
+                        pieces.append(plan.reply_direct)
+                    else:
+                        pieces.extend(str(r.get("message", "")) for r in agent_results if r.get("message"))
+                        if plan.reply_hint and agent_results and all(r.get("ok") for r in agent_results):
+                            pieces.append(plan.reply_hint)
+                deduped: list[str] = []
+                seen_pieces: set[str] = set()
+                for piece in pieces:
+                    clean_piece = piece.strip()
+                    if clean_piece and clean_piece not in seen_pieces:
+                        seen_pieces.add(clean_piece)
+                        deduped.append(clean_piece)
+                reply = " ".join(deduped) or FALLBACK_REPLY
 
         reply = reply[:4000]
         compact = self._compact_actions(results)
         try:
             conn.execute(
                 "INSERT INTO conversation_messages(id, session_id, user_id, role, content, actions_json, created_at) VALUES (?, ?, ?, 'assistant', ?, ?, ?)",
-                (str(uuid.uuid4()), session, user["id"], reply, __import__("json").dumps(compact), datetime.now(timezone.utc).isoformat()),
+                (str(uuid.uuid4()), session, user["id"], reply, json.dumps(compact), datetime.now(timezone.utc).isoformat()),
             )
             conn.execute(
                 "UPDATE conversation_sessions SET updated_at = ? WHERE id = ? AND user_id = ?",
@@ -249,4 +292,9 @@ class Supervisor:
             "ai_configured": credential is not None,
             "notice": notice,
             "actions": results,
+            "orchestration": {
+                "mode": mode,
+                "agents": agent_names,
+                "tools": [str(r.get("tool")) for r in results if r.get("tool")],
+            },
         }

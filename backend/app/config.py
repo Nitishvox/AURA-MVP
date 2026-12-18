@@ -76,14 +76,20 @@ class Settings:
     log_level: str = "INFO"
     enable_docs: bool = True
     allow_emergency_keys: bool = False
+    client_secret: str | None = None
+    request_clock_skew_seconds: int = 300
+    serverless: bool = False
 
     @classmethod
     def from_env(cls) -> "Settings":
         load_env_files()
         origins = os.getenv("AURA_ALLOW_ORIGINS", "*")
+        serverless = _bool(os.getenv("VERCEL")) or bool(os.getenv("VERCEL_ENV")) or _bool(os.getenv("AURA_SERVERLESS"))
+        # Vercel Functions can write only to /tmp, which is temporary storage.
+        default_db = "/tmp/aura.db" if serverless else "backend/aura.db"
         return cls(
             env=os.getenv("AURA_ENV", "development"),
-            database_path=_resolve_path(os.getenv("AURA_DATABASE_PATH", "backend/aura.db")),
+            database_path=_resolve_path(os.getenv("AURA_DATABASE_PATH", default_db)),
             data_dir=_resolve_path(os.getenv("AURA_DATA_DIR", "data")),
             jwt_secret=os.getenv("AURA_JWT_SECRET", DEFAULT_JWT_SECRET),
             access_token_minutes=int(os.getenv("AURA_ACCESS_TOKEN_MINUTES", "60")),
@@ -100,6 +106,9 @@ class Settings:
             log_level=os.getenv("AURA_LOG_LEVEL", "INFO"),
             enable_docs=_bool(os.getenv("AURA_ENABLE_DOCS"), True),
             allow_emergency_keys=_bool(os.getenv("AURA_ALLOW_EMERGENCY_KEYS"), False),
+            client_secret=(os.getenv("AURA_CLIENT_SECRET") or "").strip() or None,
+            request_clock_skew_seconds=int(os.getenv("AURA_REQUEST_CLOCK_SKEW_SECONDS", "300")),
+            serverless=serverless,
         )
 
     @property
@@ -113,6 +122,12 @@ class Settings:
             raise RuntimeError(
                 "AURA_JWT_SECRET and AURA_VAULT_KEY (or AURA_VAULT_PASSPHRASE) must be set in production."
             )
+        if self.env == "production" and self.serverless and not self.client_secret:
+            raise RuntimeError(
+                "AURA_CLIENT_SECRET must be set on the serverless deployment so only the app can call the API."
+            )
+        if self.client_secret is not None and len(self.client_secret) < 24:
+            raise RuntimeError("AURA_CLIENT_SECRET must be at least 24 characters.")
 
     @property
     def data_path(self) -> Path:

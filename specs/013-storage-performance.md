@@ -14,7 +14,7 @@
 
 ## Current measurements
 - Debug APK from `:app:assembleDebug`: about **9.6 MB** (debug build only; release App Bundle not built or measured). Installed and smoke-run on an API 34 x86_64 emulator.
-- Local food catalogue: 63 items embedded in Kotlin and backend seed; no food images are bundled yet.
+- Local food catalogue: 100 items embedded in Kotlin and backend seed; no food images are bundled yet.
 - Temp TTS files are deleted after playback; `VoiceController` writes only short MP3 clips to cache.
 - Rust workspace: four zero-dependency crates (`aura-core`, `aura-compression`, `aura-data-processing`, `aura-storage-utils`) with unit tests for validation, bounded compression/budget planning, data processing and cache eviction. They are not yet linked to Android through JNI/UniFFI.
 

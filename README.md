@@ -6,17 +6,28 @@ A privacy-first, local-first personal assistant for Android: learning, food, hyd
 
 | Part | Stack | Status |
 |---|---|---|
-| Android app | Kotlin, Jetpack Compose, Room, WorkManager, Keystore | 5 tabs + 7 secondary screens, offline logging, local assistant fallback, two-way sync (push + restore), profile sync, credential vault UI, voice input + TTS fallback. **Builds and passed a smoke run on an Android 14 (API 34) emulator: onboarding, food logging, assistant/voice fallback, registration, saving a study log, clearing app data, then sign-in and restoring the saved profile and record from the server. Not tested on a physical device.** |
-| Backend | Python, FastAPI, SQLite (raw `sqlite3` + SQL migrations), Pydantic, PyJWT, Fernet | Auth, profile/preferences API, 25-slot encrypted key vault, Groq assistant + local specialists, controlled tool gateway, food/hydration/wellness/sleep/learning/exercise APIs, sync push + pull, assistant history API, daily analytics snapshots, Inworld TTS proxy, research, export/delete. **32 pytest tests pass; no live provider keys tested.** |
+| Android app | Kotlin, Jetpack Compose, Room, WorkManager, Keystore | 5 tabs + 7 secondary screens, offline logging, local assistant fallback, two-way sync (push + restore), profile sync, credential vault UI, voice-to-text input + typing fallback, voice replies + TTS fallback, signed/encrypted server requests. **Builds and passed smoke runs on an Android 14 (API 34) emulator: onboarding, food logging, assistant/voice fallback, registration, sync to backend, restoring records after sign-in. Not tested on a physical device.** |
+| Backend | Python, FastAPI, SQLite (raw `sqlite3` + SQL migrations), Pydantic, PyJWT, Fernet, AES-256-GCM + HMAC-SHA256 request protection | Auth, profile/preferences API, 25-slot encrypted key vault, AI supervisor orchestration (LLM or built-in specialists) with multi-intent specialist routing, controlled tool gateway, food/hydration/wellness/sleep/learning/exercise APIs, sync push + pull, assistant history API, daily analytics snapshots, Inworld TTS proxy, research, export/delete. **39 pytest tests pass; no live provider keys tested.** Ready for Vercel (see `deploy/vercel/`); serverless storage is temporary. |
 | Rust workspace | Zero-dependency crates | `aura-core`, `aura-compression`, `aura-data-processing`, `aura-storage-utils`. **Tests pass; JNI/UniFFI bridge not wired yet.** |
-| Data | JSON catalogues | 63 South Indian dishes (prototype estimates), 3 recipes, WHO activity and wellness safety references. |
+| Data | JSON catalogues | 100 South Indian dishes (prototype estimates), 3 recipes, WHO activity and wellness safety references. |
 | Docs / specs | Markdown | 14 spec documents and run/architecture/security docs. |
+
+## Deploy the backend on Vercel
+
+1. Generate local secrets: `python scripts/generate_vercel_secrets.py`. This writes `deploy/vercel/SECRETS.local.md` (ignored by git, never commit or share it).
+2. Import this repository in Vercel with **Root Directory = repository root**. FastAPI is detected from `requirements.txt` and `api/index.py`; no build command is needed.
+3. Add the environment variables from `SECRETS.local.md` in Vercel (**Settings > Environment Variables**), then deploy.
+4. Check `https://<your-project>.vercel.app/health`.
+5. In the app: **Settings > Server and sync**, enter the URL, paste the `AURA_CLIENT_SECRET` value in **Server access key**, tap **Save key**, then **Test connection**.
+
+Requests are signed with HMAC-SHA256 and encrypted with AES-256-GCM using the access key. **Storage on Vercel is temporary (`/tmp/aura.db`):** accounts, synced logs, history and vault keys reset when the instance restarts. Durable storage is a later step. See [`deploy/vercel/README.md`](deploy/vercel/README.md).
 
 ## Download
 - **Android app (debug APK, 9.6 MB):** [`releases/aura-0.1.0-debug.apk`](releases/aura-0.1.0-debug.apk) — direct download: <https://github.com/Nitishvox/AURA-MVP/raw/main/releases/aura-0.1.0-debug.apk>
 - **Full project (ZIP):** <https://github.com/Nitishvox/AURA-MVP/archive/refs/heads/main.zip>
+- **Vercel backend setup:** [`deploy/vercel/README.md`](deploy/vercel/README.md)
 
-Install the APK on an Android 8.0+ phone or emulator. You may need to allow "Install unknown apps" for your browser or file manager. The APK is debug-signed for testing. SHA-256: `32529106a91ba13401458039b5ee05d9790f485ebb808e4702fab3cab2fc758d`.
+Install the APK on an Android 8.0+ phone or emulator. You may need to allow "Install unknown apps" for your browser or file manager. The APK is debug-signed for testing. SHA-256: `0d985e1e3bdefb0bdb652eb275e0b9f0363920574ecf4f047e07bda9a7c7eeec`.
 
 ## Quick start
 - **Backend:** see [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md). Short version:

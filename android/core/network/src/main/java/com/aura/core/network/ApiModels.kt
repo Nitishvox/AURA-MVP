@@ -30,6 +30,20 @@ data class AssistantResponse(
 
 data class TtsAudio(val bytes: ByteArray, val mimeType: String, val model: String?)
 
+data class ProfileSnapshot(
+    val name: String,
+    val email: String,
+    val timezone: String,
+    val theme: String,
+    val onboarded: Boolean,
+)
+
+data class PulledSyncItem(
+    val table: String,
+    val clientId: String,
+    val data: JSONObject,
+)
+
 data class SyncPushResult(
     val receipts: List<com.aura.core.database.SyncReceipt>,
     val synced: Int,

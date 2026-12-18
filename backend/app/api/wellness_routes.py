@@ -3,12 +3,12 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field, field_validator
 
-from app.analytics.service import get_daily_summary
+from app.analytics.service import get_daily_summary, save_snapshot
 from app.auth.dependencies import get_current_user, get_db, get_settings
 from app.config import Settings
 
@@ -26,12 +26,18 @@ class HydrationPrefs(BaseModel):
 
 @router.get("/summary")
 def wellness_summary(
-    local_date: date = Query(default_factory=date.today),
+    local_date: date | None = Query(default=None),
     tz_offset_minutes: int = Query(default=330, ge=-840, le=840),
     conn: sqlite3.Connection = Depends(get_db),
     user: dict = Depends(get_current_user),
 ):
-    return get_daily_summary(conn, user["id"], local_date, tz_offset_minutes)
+    if local_date is None:
+        # Use the caller's local day, not the server's calendar day.
+        local_date = (datetime.now(timezone.utc) + timedelta(minutes=tz_offset_minutes)).date()
+    summary = get_daily_summary(conn, user["id"], local_date, tz_offset_minutes)
+    save_snapshot(conn, user["id"], summary)
+    conn.commit()
+    return summary
 
 
 @router.get("/preferences")

@@ -17,7 +17,7 @@ scripts/     Catalog builders and module scaffolding helpers
 2. `Supervisor` chooses local rules (no active Groq key) or the Groq GPT-OSS-120B LLM path, proposes typed tool calls, and executes them through the Tool Gateway.
 3. The gateway validates arguments, checks permissions, enforces idempotency, writes within a transaction and records audit logs.
 4. The response contains `reply`, `session_id`, `mode`, `model`, `ai_configured`, `notice` and `actions`. Android mirrors successful actions into Room with `synced = 1`.
-5. Manual and offline records stay `synced = 0` until `SyncManager` pushes them through `POST /api/v1/sync/push`. The server accepts only the six allow-listed log/task tables and returns per-item receipts.
+5. Manual and offline records stay `synced = 0` until `SyncManager` pushes them through `POST /api/v1/sync/push`. The server accepts only the six allow-listed log/task tables and returns per-item receipts. `SyncManager` then calls `GET /api/v1/sync/pull` and inserts any missing server records locally, so a new or cleared device restores saved logs and tasks after sign-in. Profile settings (name, theme, onboarding state) are saved with `PUT /api/v1/profile` and restored with `GET /api/v1/profile`.
 
 ## Local-first fallback
 If the user is not signed in, or the server is unreachable/errors, `LocalAssistant` parses text locally and writes to Room. This covers water, food catalogue matches, study, exercise, sleep, task add/complete and day summaries, and respects hydration restrictions. A notice is attached to the assistant message when the server failed.

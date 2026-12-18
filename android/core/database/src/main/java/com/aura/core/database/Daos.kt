@@ -41,6 +41,9 @@ interface WaterDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(log: WaterLogEntity)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIgnore(log: WaterLogEntity): Long
+
     @Query("UPDATE water_logs SET synced = 1 WHERE id IN (:ids)")
     suspend fun markSynced(ids: List<String>)
 }
@@ -55,6 +58,9 @@ interface FoodDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(log: FoodLogEntity)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIgnore(log: FoodLogEntity): Long
 
     @Query("UPDATE food_logs SET synced = 1 WHERE id IN (:ids)")
     suspend fun markSynced(ids: List<String>)
@@ -71,6 +77,9 @@ interface StudyDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(log: StudySessionEntity)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIgnore(log: StudySessionEntity): Long
+
     @Query("UPDATE learning_sessions SET synced = 1 WHERE id IN (:ids)")
     suspend fun markSynced(ids: List<String>)
 }
@@ -85,6 +94,9 @@ interface ExerciseDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(log: ExerciseLogEntity)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIgnore(log: ExerciseLogEntity): Long
 
     @Query("UPDATE exercise_logs SET synced = 1 WHERE id IN (:ids)")
     suspend fun markSynced(ids: List<String>)
@@ -104,6 +116,9 @@ interface SleepDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(log: SleepLogEntity)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIgnore(log: SleepLogEntity): Long
+
     @Query("UPDATE sleep_logs SET synced = 1 WHERE id IN (:ids)")
     suspend fun markSynced(ids: List<String>)
 }
@@ -118,6 +133,9 @@ interface TaskDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(task: TaskEntity)
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIgnore(task: TaskEntity): Long
 
     @Query("UPDATE tasks SET status = 'done', completedAt = :completedAt, synced = 0 WHERE id = :id AND status = 'pending'")
     suspend fun markDone(id: String, completedAt: Long)

@@ -164,6 +164,30 @@ class AuraApiClient(private val tokenProvider: () -> String?) {
         parseSession(request("POST", "/api/v1/auth/login", body, auth = false))
     }
 
+    private fun parseProfile(json: JSONObject): ProfileSnapshot = ProfileSnapshot(
+        name = json.optString("name", ""),
+        email = json.optString("email", ""),
+        timezone = json.optString("timezone", "Asia/Kolkata"),
+        theme = json.optString("theme", "dark"),
+        onboarded = json.optBoolean("onboarded", false),
+    )
+
+    suspend fun getProfile(): ProfileSnapshot = withContext(Dispatchers.IO) {
+        parseProfile(request("GET", "/api/v1/profile"))
+    }
+
+    suspend fun updateProfile(
+        name: String? = null,
+        theme: String? = null,
+        onboarded: Boolean? = null,
+    ): ProfileSnapshot = withContext(Dispatchers.IO) {
+        val body = JSONObject()
+        if (name != null) body.put("name", name)
+        if (theme != null) body.put("theme", theme)
+        if (onboarded != null) body.put("onboarded", onboarded)
+        parseProfile(request("PUT", "/api/v1/profile", body))
+    }
+
     suspend fun assistantMessage(message: String, sessionId: String?, idempotencyKey: String): AssistantResponse =
         withContext(Dispatchers.IO) {
             val body = JSONObject()
@@ -251,6 +275,23 @@ class AuraApiClient(private val tokenProvider: () -> String?) {
             TtsAudio(bytes, json.optString("mime_type", "audio/mpeg"), json.optNullableString("model"))
         } catch (_: ApiException) {
             null
+        }
+    }
+
+    suspend fun clearAssistantHistory() {
+        withContext(Dispatchers.IO) { request("DELETE", "/api/v1/assistant/history") }
+    }
+
+    /** Returns records saved on the server for this user so a new or cleared device can restore them. */
+    suspend fun pullSync(): List<PulledSyncItem> = withContext(Dispatchers.IO) {
+        val json = request("GET", "/api/v1/sync/pull", readTimeoutMs = 30_000)
+        val array = json.optJSONArray("items") ?: JSONArray()
+        (0 until array.length()).mapNotNull { index ->
+            val row = array.optJSONObject(index) ?: return@mapNotNull null
+            val data = row.optJSONObject("data") ?: return@mapNotNull null
+            val table = row.optString("table")
+            val clientId = row.optString("client_id")
+            if (table.isBlank() || clientId.isBlank()) null else PulledSyncItem(table, clientId, data)
         }
     }
 

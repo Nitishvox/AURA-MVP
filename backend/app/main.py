@@ -10,7 +10,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import account_routes, assistant_routes, auth_routes, credential_routes, food_routes, health_routes, sync_routes, voice_routes, wellness_routes
+from app.api import account_routes, assistant_routes, auth_routes, credential_routes, food_routes, health_routes, profile_routes, sync_routes, voice_routes, wellness_routes
 from app.config import Settings
 from app.database.migrations import run_migrations
 from app.database.seed import seed_reference_data
@@ -78,6 +78,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health_routes.router)
     prefix = "/api/v1"
     app.include_router(auth_routes.router, prefix=prefix)
+    app.include_router(profile_routes.router, prefix=prefix)
     app.include_router(credential_routes.router, prefix=prefix)
     app.include_router(food_routes.router, prefix=prefix)
     app.include_router(wellness_routes.router, prefix=prefix)

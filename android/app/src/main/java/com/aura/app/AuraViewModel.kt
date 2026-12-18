@@ -163,6 +163,7 @@ class AuraViewModel(private val container: AppContainer) : ViewModel() {
     fun setOnboarded() {
         _state.update { it.copy(onboarded = true) }
         viewModelScope.launch { repo.updateProfile { it.copy(onboarded = true) } }
+        pushProfile(onboarded = true)
     }
 
     fun saveName(name: String) {
@@ -172,11 +173,25 @@ class AuraViewModel(private val container: AppContainer) : ViewModel() {
             repo.updateProfile { it.copy(name = clean) }
             showNotice("Name saved.")
         }
+        pushProfile(name = clean)
     }
 
     fun setTheme(mode: String) {
         _state.update { it.copy(themeMode = mode) }
         viewModelScope.launch { repo.updateProfile { it.copy(themeMode = mode) } }
+        pushProfile(theme = mode)
+    }
+
+    private fun pushProfile(name: String? = null, theme: String? = null, onboarded: Boolean? = null) {
+        if (!_state.value.signedIn || tokenStore.getToken() == null) return
+        viewModelScope.launch {
+            try {
+                api.setBaseUrl(_state.value.serverUrl)
+                api.updateProfile(name = name, theme = theme, onboarded = onboarded)
+            } catch (_: Exception) {
+                // The local profile stays saved. The next sign-in or change updates the server.
+            }
+        }
     }
 
     fun setServerUrl(url: String) {
@@ -340,6 +355,8 @@ class AuraViewModel(private val container: AppContainer) : ViewModel() {
                 api.setBaseUrl(_state.value.serverUrl)
                 val session = block()
                 tokenStore.saveSession(session.token, session.user.email, session.user.name, session.expiresAt)
+                api.setBaseUrl(_state.value.serverUrl)
+                restoreProfileFromServer()
                 _state.update {
                     it.copy(
                         authBusy = false, authError = null, signedIn = true, userEmail = session.user.email,
@@ -354,6 +371,36 @@ class AuraViewModel(private val container: AppContainer) : ViewModel() {
             } catch (_: Exception) {
                 _state.update { it.copy(authBusy = false, authError = "Sign-in failed. Try again.") }
             }
+        }
+    }
+
+    private suspend fun restoreProfileFromServer() {
+        try {
+            val remote = api.getProfile()
+            val current = repo.currentProfile()
+            val nextName = remote.name.trim().ifBlank { current.name }
+            // Keep a theme or onboarding state chosen on this device when the server still has defaults.
+            val keepLocalTheme = remote.theme == "dark" && current.themeMode != "dark"
+            val nextTheme = if (keepLocalTheme) {
+                current.themeMode
+            } else {
+                remote.theme.takeIf { it in setOf("dark", "light", "system") } ?: current.themeMode
+            }
+            val nextOnboarded = current.onboarded || remote.onboarded
+            repo.updateProfile { it.copy(name = nextName, themeMode = nextTheme, onboarded = nextOnboarded) }
+            _state.update { it.copy(name = nextName, themeMode = nextTheme, onboarded = nextOnboarded) }
+            if (keepLocalTheme || (current.onboarded && !remote.onboarded)) {
+                try {
+                    api.updateProfile(
+                        theme = if (keepLocalTheme) nextTheme else null,
+                        onboarded = if (current.onboarded && !remote.onboarded) true else null,
+                    )
+                } catch (_: Exception) {
+                    // The next profile change will push these values.
+                }
+            }
+        } catch (_: Exception) {
+            // Offline or older server: keep the local profile.
         }
     }
 
@@ -498,6 +545,14 @@ class AuraViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             repo.clearChat()
             _state.update { it.copy(assistantSessionId = null) }
+            if (_state.value.signedIn && tokenStore.getToken() != null) {
+                try {
+                    api.setBaseUrl(_state.value.serverUrl)
+                    api.clearAssistantHistory()
+                } catch (_: Exception) {
+                    // Local chat is cleared. The server copy clears on the next attempt.
+                }
+            }
         }
     }
 

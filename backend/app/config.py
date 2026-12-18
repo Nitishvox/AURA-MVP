@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -14,6 +14,46 @@ def _bool(value: str | None, default: bool = False) -> bool:
     if value is None:
         return default
     return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
+def load_env_file(path: Path) -> None:
+    """Load KEY=VALUE pairs from a .env file without overriding real environment variables."""
+    if not path.is_file():
+        return
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return
+    for raw_line in lines:
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        if line.lower().startswith("export "):
+            line = line[7:].strip()
+        key, _, value = line.partition("=")
+        key = key.strip()
+        if not key or key in os.environ:
+            continue
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
+            value = value[1:-1]
+        os.environ[key] = value
+
+
+def load_env_files() -> None:
+    """Read .env from the repo root, then backend/.env. Existing env values win."""
+    for candidate in (REPO_ROOT / ".env", REPO_ROOT / "backend" / ".env"):
+        load_env_file(candidate)
+
+
+def _resolve_path(value: str) -> str:
+    """Resolve relative data paths from the repo root so the backend works from any folder."""
+    if value == ":memory:":
+        return value
+    path = Path(value).expanduser()
+    if not path.is_absolute():
+        path = REPO_ROOT / path
+    return str(path.resolve())
 
 
 @dataclass(frozen=True)
@@ -39,11 +79,12 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> "Settings":
+        load_env_files()
         origins = os.getenv("AURA_ALLOW_ORIGINS", "*")
         return cls(
             env=os.getenv("AURA_ENV", "development"),
-            database_path=os.getenv("AURA_DATABASE_PATH", str(REPO_ROOT / "backend" / "aura.db")),
-            data_dir=os.getenv("AURA_DATA_DIR", str(REPO_ROOT / "data")),
+            database_path=_resolve_path(os.getenv("AURA_DATABASE_PATH", "backend/aura.db")),
+            data_dir=_resolve_path(os.getenv("AURA_DATA_DIR", "data")),
             jwt_secret=os.getenv("AURA_JWT_SECRET", DEFAULT_JWT_SECRET),
             access_token_minutes=int(os.getenv("AURA_ACCESS_TOKEN_MINUTES", "60")),
             vault_key=os.getenv("AURA_VAULT_KEY"),

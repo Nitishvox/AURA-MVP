@@ -11,7 +11,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from pydantic import BaseModel, Field, ValidationError
 
 from app.auth.dependencies import get_current_user, get_db
@@ -230,3 +230,67 @@ def sync_push(body: SyncRequest, conn: sqlite3.Connection = Depends(get_db), use
                 (str(uuid.uuid4()), user["id"], json.dumps({"count": len(prepared)}), datetime.now(timezone.utc).isoformat()),
             )
     return {"results": results + rejected, "synced": len(results), "rejected": len(rejected)}
+
+
+@router.get("/pull")
+def sync_pull(
+    limit: int = Query(default=1000, ge=1, le=5000),
+    conn: sqlite3.Connection = Depends(get_db),
+    user: dict = Depends(get_current_user),
+):
+    """Return this user's saved records in the same shape as /sync/push.
+
+    A device signs in, pushes its local records, then pulls these records to
+    restore history from the server. Rows created by the assistant on another
+    device carry their server id as client_id so they stay stable.
+    """
+    user_id = user["id"]
+    items: list[dict[str, Any]] = []
+
+    def add(table: str, rows: list[sqlite3.Row], mapper) -> None:
+        for row in rows:
+            items.append({
+                "table": table,
+                "client_id": row["client_id"] or row["id"],
+                "data": mapper(row),
+            })
+
+    add("water_logs", conn.execute(
+        "SELECT * FROM water_logs WHERE user_id = ? ORDER BY created_at ASC LIMIT ?", (user_id, limit),
+    ).fetchall(), lambda r: {
+        "amount_ml": r["amount_ml"], "logged_at": r["logged_at"], "source": r["source"],
+    })
+    add("food_logs", conn.execute(
+        "SELECT * FROM food_logs WHERE user_id = ? ORDER BY created_at ASC LIMIT ?", (user_id, limit),
+    ).fetchall(), lambda r: {
+        "food_item_id": r["food_item_id"], "food_name": r["food_name"], "meal_type": r["meal_type"],
+        "quantity": r["quantity"], "serving_grams": r["serving_grams"], "calories": r["calories"],
+        "protein_g": r["protein_g"], "carbs_g": r["carbs_g"], "fat_g": r["fat_g"],
+        "fibre_g": r["fibre_g"], "logged_at": r["logged_at"], "source": r["source"],
+        "confidence": r["confidence"], "notes": r["notes"],
+    })
+    add("learning_sessions", conn.execute(
+        "SELECT * FROM learning_sessions WHERE user_id = ? ORDER BY created_at ASC LIMIT ?", (user_id, limit),
+    ).fetchall(), lambda r: {
+        "subject": r["subject"], "topic": r["topic"], "duration_min": r["duration_min"],
+        "notes": r["notes"], "studied_at": r["studied_at"],
+    })
+    add("exercise_logs", conn.execute(
+        "SELECT * FROM exercise_logs WHERE user_id = ? ORDER BY created_at ASC LIMIT ?", (user_id, limit),
+    ).fetchall(), lambda r: {
+        "activity_type": r["activity_type"], "duration_min": r["duration_min"],
+        "intensity": r["intensity"], "notes": r["notes"], "logged_at": r["logged_at"],
+    })
+    add("sleep_logs", conn.execute(
+        "SELECT * FROM sleep_logs WHERE user_id = ? ORDER BY created_at ASC LIMIT ?", (user_id, limit),
+    ).fetchall(), lambda r: {
+        "sleep_start": r["sleep_start"], "wake_time": r["wake_time"], "duration_min": r["duration_min"],
+        "quality": r["quality"], "source": r["source"], "notes": r["notes"], "logged_at": r["logged_at"],
+    })
+    add("tasks", conn.execute(
+        "SELECT * FROM tasks WHERE user_id = ? ORDER BY created_at ASC LIMIT ?", (user_id, limit),
+    ).fetchall(), lambda r: {
+        "title": r["title"], "notes": r["notes"], "priority": r["priority"], "status": r["status"],
+        "due_at": r["due_at"], "completed_at": r["completed_at"], "source": r["source"],
+    })
+    return {"items": items, "count": len(items)}

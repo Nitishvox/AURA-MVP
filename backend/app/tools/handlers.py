@@ -6,7 +6,7 @@ import uuid
 from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from app.analytics.service import day_bounds_utc, get_daily_summary
+from app.analytics.service import day_bounds_utc, get_daily_summary, save_snapshot
 from app.food.service import DISCLAIMER, resolve_food, search_foods
 from app.search.providers import research_search
 from app.tools.gateway import ToolContext, ToolRejected, ToolSpec
@@ -226,6 +226,7 @@ def handle_daily_summary(ctx: ToolContext, args: GetSummaryArgs) -> dict:
     local_now, offset = local_parts(ctx)
     target_date = args.local_date or local_now.date()
     summary = get_daily_summary(ctx.conn, ctx.user["id"], target_date, offset)
+    save_snapshot(ctx.conn, ctx.user["id"], summary)
     water = summary["hydration"]
     nutrition = summary["nutrition"]
     parts = []

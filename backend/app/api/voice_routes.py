@@ -28,6 +28,8 @@ def tts(
     user: dict = Depends(get_current_user),
 ):
     check_assistant_rate(user["id"])
+    if not " ".join(body.text.split()):
+        raise HTTPException(status_code=422, detail="Text is empty.")
     # The user's explicitly active Inworld vault slot, if any, takes priority over the server env key.
     try:
         resolved = resolve_credential(conn, settings, user["id"], "inworld")

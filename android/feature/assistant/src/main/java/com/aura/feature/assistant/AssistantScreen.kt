@@ -7,6 +7,12 @@ import android.content.pm.PackageManager
 import android.speech.RecognizerIntent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -33,7 +39,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -51,8 +56,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -66,7 +76,9 @@ import com.aura.core.designsystem.AuraTextField
 import com.aura.core.designsystem.AuraTheme
 import com.aura.core.designsystem.GlassSurface
 import com.aura.core.voice.VoiceController
+import kotlin.coroutines.resume
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 private enum class VoiceState { IDLE, LISTENING, THINKING, SPEAKING }
 
@@ -103,13 +115,26 @@ fun AssistantScreen(
     var speakingId by remember { mutableStateOf<String?>(null) }
     var speechToken by remember { mutableIntStateOf(0) }
     val latestAssistant = messages.lastOrNull { it.role == "assistant" }
+    val pulseTransition = rememberInfiniteTransition(label = "micPulse")
+    val pulse by pulseTransition.animateFloat(
+        initialValue = 0.25f,
+        targetValue = 0.9f,
+        animationSpec = infiniteRepeatable(animation = tween(700), repeatMode = RepeatMode.Reverse),
+        label = "micPulseAlpha",
+    )
 
     fun submit(text: String) {
         val clean = text.trim()
         if (clean.isEmpty() || busy) return
+        // A new message interrupts any reply that is still being spoken.
+        if (voiceState == VoiceState.SPEAKING || speakingId != null) {
+            speechToken += 1
+            speakingId = null
+            voice.stop()
+        }
         input = ""
         awaitingReply = true
-        if (voiceState != VoiceState.LISTENING) voiceState = VoiceState.THINKING
+        voiceState = VoiceState.THINKING
         voiceHint = null
         onSend(clean)
     }
@@ -193,9 +218,28 @@ fun AssistantScreen(
             }
         }
         try {
-            val audio = requestServerAudio(message.content)
-            if (speechToken != token) return@LaunchedEffect
-            if (audio != null) voice.playAudio(audio, onDone) else voice.speak(message.content, onDone)
+            val chunks = splitForSpeech(message.content)
+            if (chunks.isEmpty()) {
+                onDone()
+                return@LaunchedEffect
+            }
+            var spokenByServer = true
+            for ((index, chunk) in chunks.withIndex()) {
+                if (speechToken != token) return@LaunchedEffect
+                val audio = requestServerAudio(chunk)
+                if (speechToken != token) return@LaunchedEffect
+                if (audio != null) {
+                    awaitPlayback(voice, audio)
+                    if (speechToken != token) return@LaunchedEffect
+                } else {
+                    // Server voice is unavailable. The device voice speaks this part and the rest.
+                    val remaining = chunks.drop(index).joinToString(" ")
+                    voice.speak(remaining, onDone)
+                    spokenByServer = false
+                    break
+                }
+            }
+            if (spokenByServer && speechToken == token) onDone()
         } catch (_: CancellationException) {
             throw CancellationException()
         } catch (_: Exception) {
@@ -390,16 +434,28 @@ fun AssistantScreen(
                 VoiceState.SPEAKING -> listOf(extras.coral, extras.amber)
                 else -> listOf(extras.mint, extras.blue)
             }
-            Box(
-                modifier = Modifier
-                    .size(56.dp)
-                    .clip(CircleShape)
-                    .background(Brush.verticalGradient(micColors))
-                    .border(1.dp, Color.White.copy(alpha = 0.25f), CircleShape)
-                    .clickable { onMicTap() },
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Icons.Default.Call, contentDescription = "Voice input", tint = Color(0xFF06131D), modifier = Modifier.size(26.dp))
+            val micActive = voiceState == VoiceState.LISTENING || voiceState == VoiceState.SPEAKING
+            Box(contentAlignment = Alignment.Center) {
+                if (micActive) {
+                    val ringColor = if (voiceState == VoiceState.LISTENING) extras.pink else extras.coral
+                    Canvas(modifier = Modifier.size(70.dp)) {
+                        drawCircle(
+                            color = ringColor.copy(alpha = pulse * 0.55f),
+                            style = Stroke(width = 2.dp.toPx()),
+                        )
+                    }
+                }
+                Box(
+                    modifier = Modifier
+                        .size(56.dp)
+                        .clip(CircleShape)
+                        .background(Brush.verticalGradient(micColors))
+                        .border(1.dp, Color.White.copy(alpha = 0.25f), CircleShape)
+                        .clickable { onMicTap() },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    MicGlyph(modifier = Modifier.size(26.dp), tint = Color(0xFF06131D))
+                }
             }
         }
     }
@@ -440,5 +496,55 @@ private fun MessageBubble(message: ChatMessage) {
                 Text(noticeText, style = MaterialTheme.typography.bodySmall, color = extras.amber, modifier = Modifier.padding(horizontal = 6.dp))
             }
         }
+    }
+}
+
+/** Split a reply into short parts so server speech is not cut at the provider limit. */
+private fun splitForSpeech(text: String, maxChars: Int = 500): List<String> {
+    val clean = text.replace(Regex("\\s+"), " ").trim()
+    if (clean.isEmpty()) return emptyList()
+    val chunks = mutableListOf<String>()
+    var rest = clean
+    while (rest.length > maxChars) {
+        val window = rest.substring(0, maxChars)
+        val cut = window.lastIndexOf(' ').takeIf { it >= maxChars / 2 } ?: window.length
+        chunks += rest.substring(0, cut).trim()
+        rest = rest.substring(cut).trim()
+    }
+    if (rest.isNotEmpty()) chunks += rest
+    return chunks
+}
+
+private suspend fun awaitPlayback(voice: VoiceController, bytes: ByteArray) {
+    suspendCancellableCoroutine { continuation ->
+        voice.playAudio(bytes) {
+            if (continuation.isActive) continuation.resume(Unit)
+        }
+    }
+}
+
+@Composable
+private fun MicGlyph(modifier: Modifier = Modifier, tint: Color) {
+    Canvas(modifier = modifier) {
+        val w = size.width
+        val h = size.height
+        val stroke = w * 0.09f
+        drawRoundRect(
+            color = tint,
+            topLeft = Offset(w * 0.36f, h * 0.06f),
+            size = Size(w * 0.28f, h * 0.50f),
+            cornerRadius = CornerRadius(w * 0.14f, w * 0.14f),
+        )
+        drawArc(
+            color = tint,
+            startAngle = 10f,
+            sweepAngle = 160f,
+            useCenter = false,
+            topLeft = Offset(w * 0.20f, h * 0.26f),
+            size = Size(w * 0.60f, h * 0.52f),
+            style = Stroke(width = stroke, cap = StrokeCap.Round),
+        )
+        drawLine(tint, Offset(w * 0.5f, h * 0.76f), Offset(w * 0.5f, h * 0.92f), strokeWidth = stroke, cap = StrokeCap.Round)
+        drawLine(tint, Offset(w * 0.33f, h * 0.92f), Offset(w * 0.67f, h * 0.92f), strokeWidth = stroke, cap = StrokeCap.Round)
     }
 }

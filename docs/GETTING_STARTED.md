@@ -11,7 +11,8 @@
 cd backend
 python -m pip install -r requirements.txt
 cp ../.env.example ../.env   # edit secrets and optional provider keys
-# Load variables into your shell, or export them manually. Minimum for local use:
+# The backend loads ../.env automatically at startup. Real shell variables take priority.
+# Minimum if you prefer exporting manually:
 export AURA_JWT_SECRET="a-long-random-secret-at-least-32-chars"
 export AURA_VAULT_PASSPHRASE="a-different-long-passphrase"
 uvicorn app.main:app --host 127.0.0.1 --port 8000

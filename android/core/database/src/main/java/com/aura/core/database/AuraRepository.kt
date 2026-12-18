@@ -218,6 +218,44 @@ class AuraRepository(private val db: AuraDatabase) {
 
     suspend fun clearChat() = chatDao.clear()
 
+    // ---- Restore records saved on the server (existing local rows are kept) ----
+
+    suspend fun mergeWater(id: String, amountMl: Double, loggedAt: Long, source: String): Boolean =
+        waterDao.insertIgnore(WaterLogEntity(id, amountMl, loggedAt, source, synced = true)) != -1L
+
+    suspend fun mergeFood(
+        id: String, foodItemId: String?, foodName: String, mealType: String, quantity: Double,
+        servingGrams: Double?, calories: Double, proteinG: Double, carbsG: Double, fatG: Double, fibreG: Double,
+        loggedAt: Long, source: String, confidence: String, notes: String?,
+    ): Boolean = foodDao.insertIgnore(
+        FoodLogEntity(id, foodItemId, foodName, mealType, quantity, servingGrams, calories, proteinG, carbsG,
+            fatG, fibreG, loggedAt, source, confidence, notes, synced = true)
+    ) != -1L
+
+    suspend fun mergeStudy(
+        id: String, subject: String, topic: String?, durationMin: Int, notes: String?, studiedAt: Long,
+    ): Boolean = studyDao.insertIgnore(StudySessionEntity(id, subject, topic, durationMin, notes, studiedAt, synced = true)) != -1L
+
+    suspend fun mergeExercise(
+        id: String, activityType: String, durationMin: Int, intensity: String, notes: String?, loggedAt: Long,
+    ): Boolean = exerciseDao.insertIgnore(
+        ExerciseLogEntity(id, activityType, durationMin, intensity, notes, loggedAt, synced = true)
+    ) != -1L
+
+    suspend fun mergeSleep(
+        id: String, sleepStart: Long?, wakeTime: Long?, durationMin: Int, quality: Int?, source: String,
+        notes: String?, loggedAt: Long,
+    ): Boolean = sleepDao.insertIgnore(
+        SleepLogEntity(id, sleepStart, wakeTime, durationMin, quality, source, notes, loggedAt, synced = true)
+    ) != -1L
+
+    suspend fun mergeTask(
+        id: String, title: String, notes: String?, priority: String, status: String, dueAt: Long?,
+        completedAt: Long?, source: String,
+    ): Boolean = taskDao.insertIgnore(
+        TaskEntity(id, title, notes, priority, status, dueAt, completedAt, source, System.currentTimeMillis(), synced = true)
+    ) != -1L
+
     // ---- Sync queue ----
 
     suspend fun pendingSyncItems(): List<PendingSyncItem> {

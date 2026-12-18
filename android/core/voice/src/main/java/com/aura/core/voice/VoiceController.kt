@@ -83,13 +83,30 @@ class VoiceController(context: Context) {
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
             )
             player.setDataSource(file.absolutePath)
-            player.setOnCompletionListener { finishCurrent() }
+            player.setOnCompletionListener {
+                if (mediaPlayer === player) {
+                    releaseAudio()
+                    finishCurrent()
+                }
+            }
             player.setOnErrorListener { _, _, _ ->
-                finishCurrent()
+                if (mediaPlayer === player) {
+                    releaseAudio()
+                    finishCurrent()
+                }
                 true
             }
+            player.setOnPreparedListener { prepared ->
+                if (mediaPlayer === prepared) {
+                    try {
+                        prepared.start()
+                    } catch (_: Exception) {
+                        releaseAudio()
+                        finishCurrent()
+                    }
+                }
+            }
             player.prepareAsync()
-            player.setOnPreparedListener { prepared -> prepared.start() }
         } catch (_: Exception) {
             releaseAudio()
             finishCurrent()

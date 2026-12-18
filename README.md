@@ -6,17 +6,17 @@ A privacy-first, local-first personal assistant for Android: learning, food, hyd
 
 | Part | Stack | Status |
 |---|---|---|
-| Android app | Kotlin, Jetpack Compose, Room, WorkManager, Keystore | 5 tabs + 7 secondary screens, offline logging, local assistant fallback, sync queue, credential vault UI, voice input + TTS fallback. **Builds and passed a smoke run on an Android 14 (API 34) emulator: onboarding, offline water + assistant logging, registration, sync to backend, server assistant study log, food logging, Progress/Wellness/Settings/Food screens viewed. Not tested on a physical device.** |
-| Backend | Python, FastAPI, SQLite (raw `sqlite3` + SQL migrations), Pydantic, PyJWT, Fernet | Auth, 25-slot encrypted key vault, Groq assistant + local specialists, controlled tool gateway, food/hydration/wellness/sleep/learning/exercise APIs, sync push, Inworld TTS proxy, research, export/delete. **25 pytest tests pass; no live provider keys tested.** |
+| Android app | Kotlin, Jetpack Compose, Room, WorkManager, Keystore | 5 tabs + 7 secondary screens, offline logging, local assistant fallback, two-way sync (push + restore), profile sync, credential vault UI, voice input + TTS fallback. **Builds and passed a smoke run on an Android 14 (API 34) emulator: onboarding, food logging, assistant/voice fallback, registration, saving a study log, clearing app data, then sign-in and restoring the saved profile and record from the server. Not tested on a physical device.** |
+| Backend | Python, FastAPI, SQLite (raw `sqlite3` + SQL migrations), Pydantic, PyJWT, Fernet | Auth, profile/preferences API, 25-slot encrypted key vault, Groq assistant + local specialists, controlled tool gateway, food/hydration/wellness/sleep/learning/exercise APIs, sync push + pull, assistant history API, daily analytics snapshots, Inworld TTS proxy, research, export/delete. **32 pytest tests pass; no live provider keys tested.** |
 | Rust workspace | Zero-dependency crates | `aura-core`, `aura-compression`, `aura-data-processing`, `aura-storage-utils`. **Tests pass; JNI/UniFFI bridge not wired yet.** |
 | Data | JSON catalogues | 63 South Indian dishes (prototype estimates), 3 recipes, WHO activity and wellness safety references. |
 | Docs / specs | Markdown | 14 spec documents and run/architecture/security docs. |
 
 ## Download
-- **Android app (debug APK, 9.3 MB):** [`releases/aura-0.1.0-debug.apk`](releases/aura-0.1.0-debug.apk) — direct download: <https://github.com/Nitishvox/AURA-MVP/raw/main/releases/aura-0.1.0-debug.apk>
+- **Android app (debug APK, 9.6 MB):** [`releases/aura-0.1.0-debug.apk`](releases/aura-0.1.0-debug.apk) — direct download: <https://github.com/Nitishvox/AURA-MVP/raw/main/releases/aura-0.1.0-debug.apk>
 - **Full project (ZIP):** <https://github.com/Nitishvox/AURA-MVP/archive/refs/heads/main.zip>
 
-Install the APK on an Android 8.0+ phone or emulator. You may need to allow "Install unknown apps" for your browser or file manager. The APK is debug-signed for testing. SHA-256: `d04c2a7a02e943a0d2462c8243fc15f7b3b51f2075a227693b79073c69bb5f3a`.
+Install the APK on an Android 8.0+ phone or emulator. You may need to allow "Install unknown apps" for your browser or file manager. The APK is debug-signed for testing. SHA-256: `32529106a91ba13401458039b5ee05d9790f485ebb808e4702fab3cab2fc758d`.
 
 ## Quick start
 - **Backend:** see [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md). Short version:
@@ -26,13 +26,13 @@ Install the APK on an Android 8.0+ phone or emulator. You may need to allow "Ins
   export AURA_JWT_SECRET="<long random secret>" AURA_VAULT_PASSPHRASE="<long random passphrase>"
   uvicorn app.main:app --host 127.0.0.1 --port 8000
   ```
-  Health check: `GET http://127.0.0.1:8000/health`.
+  Health check: `GET http://127.0.0.1:8000/health`. The backend reads `.env` from the repo root automatically at startup; real shell variables take priority.
 - **Android:** create `android/local.properties` with your SDK path, use JDK 17, then:
   ```bash
   cd android
   ./gradlew :app:assembleDebug
   ```
-  APK: `android/app/build/outputs/apk/debug/app-debug.apk` (about 9.3 MB debug). A copy of this build is in [`releases/aura-0.1.0-debug.apk`](releases/aura-0.1.0-debug.apk). The emulator default server URL is `http://10.0.2.2:8000`.
+  APK: `android/app/build/outputs/apk/debug/app-debug.apk` (about 9.6 MB debug). A copy of this build is in [`releases/aura-0.1.0-debug.apk`](releases/aura-0.1.0-debug.apk). The emulator default server URL is `http://10.0.2.2:8000`.
 - **Rust:** `cd rust && cargo test --workspace`.
 - **Docker:** copy `.env.example` to `.env`, set secrets, run `docker compose up --build backend`.
 

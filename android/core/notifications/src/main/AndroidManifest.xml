@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name="com.aura.core.notifications.ReminderActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.aura.action.SNOOZE" />
+                <action android:name="com.aura.action.DISMISS" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

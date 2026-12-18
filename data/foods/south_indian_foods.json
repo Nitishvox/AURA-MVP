@@ -1,0 +1,2376 @@
+[
+ {
+  "id": "idli",
+  "name": "Idli",
+  "category": "breakfast",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "idly",
+   "steamed rice cake",
+   "idlis",
+   "idli"
+  ],
+  "regional_names": {
+   "ta": "இட்லி",
+   "ml": "ഇഡ്ഡലി",
+   "kn": "ಇಡ್ಲಿ",
+   "te": "ఇడ్లీ"
+  },
+  "meal_types": [
+   "breakfast",
+   "snack"
+  ],
+  "serving_unit": "1 piece",
+  "serving_grams": 40.0,
+  "calories": 39.0,
+  "protein_g": 2.0,
+  "carbs_g": 8.0,
+  "fat_g": 0.2,
+  "fibre_g": 0.4,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Ferment rice and urad dal batter overnight. Steam small portions for 10-12 minutes.",
+  "image": null
+ },
+ {
+  "id": "plain-dosa",
+  "name": "Plain Dosa",
+  "category": "breakfast",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "dosa",
+   "dosai",
+   "sada dosa",
+   "plain dosa"
+  ],
+  "regional_names": {
+   "ta": "தோசை",
+   "ml": "ദോശ",
+   "kn": "ದೋಸೆ",
+   "te": "దోసె"
+  },
+  "meal_types": [
+   "breakfast",
+   "dinner"
+  ],
+  "serving_unit": "1 dosa",
+  "serving_grams": 70.0,
+  "calories": 133.0,
+  "protein_g": 3.5,
+  "carbs_g": 20.0,
+  "fat_g": 4.0,
+  "fibre_g": 1.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Spread fermented rice-urad batter thinly on a hot griddle. Cook with a little oil until crisp.",
+  "image": null
+ },
+ {
+  "id": "masala-dosa",
+  "name": "Masala Dosa",
+  "category": "breakfast",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "masala dosai",
+   "masala dose",
+   "masala dosa"
+  ],
+  "regional_names": {
+   "ta": "மசால் தோசை",
+   "ml": "മസാല ദോശ",
+   "kn": "ಮಸಾಲೆ ದೋಸೆ",
+   "te": "మసాలా దోస"
+  },
+  "meal_types": [
+   "breakfast",
+   "snack"
+  ],
+  "serving_unit": "1 dosa",
+  "serving_grams": 180.0,
+  "calories": 387.0,
+  "protein_g": 7.0,
+  "carbs_g": 50.0,
+  "fat_g": 17.0,
+  "fibre_g": 3.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Fill a crisp dosa with sauteed potato and onion masala.",
+  "image": null
+ },
+ {
+  "id": "ghee-roast-dosa",
+  "name": "Ghee Roast Dosa",
+  "category": "breakfast",
+  "regions": [
+   "Tamil Nadu",
+   "Karnataka"
+  ],
+  "aliases": [
+   "ghee dosa",
+   "roast dosa",
+   "ghee roast dosa"
+  ],
+  "regional_names": {
+   "ta": "Ghee Roast Dosa",
+   "ml": "Ghee Roast Dosa",
+   "kn": "Ghee Roast Dosa",
+   "te": "Ghee Roast Dosa"
+  },
+  "meal_types": [
+   "breakfast",
+   "snack"
+  ],
+  "serving_unit": "1 dosa",
+  "serving_grams": 160.0,
+  "calories": 420.0,
+  "protein_g": 7.0,
+  "carbs_g": 52.0,
+  "fat_g": 20.0,
+  "fibre_g": 2.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook dosa in ghee until golden and crisp.",
+  "image": null
+ },
+ {
+  "id": "rava-dosa",
+  "name": "Rava Dosa",
+  "category": "breakfast",
+  "regions": [
+   "Tamil Nadu",
+   "Karnataka",
+   "Andhra Pradesh"
+  ],
+  "aliases": [
+   "semolina dosa",
+   "rava dosai",
+   "rava dosa"
+  ],
+  "regional_names": {
+   "ta": "Rava Dosa",
+   "ml": "Rava Dosa",
+   "kn": "Rava Dosa",
+   "te": "Rava Dosa"
+  },
+  "meal_types": [
+   "breakfast",
+   "snack"
+  ],
+  "serving_unit": "1 dosa",
+  "serving_grams": 90.0,
+  "calories": 210.0,
+  "protein_g": 4.0,
+  "carbs_g": 28.0,
+  "fat_g": 9.0,
+  "fibre_g": 1.2,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Pour thin semolina batter on a hot griddle. Drizzle oil and cook until crisp.",
+  "image": null
+ },
+ {
+  "id": "medu-vada",
+  "name": "Medu Vada",
+  "category": "breakfast",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "vada",
+   "urad vada",
+   "ulundu vadai",
+   "medu vada"
+  ],
+  "regional_names": {
+   "ta": "Medu Vada",
+   "ml": "Medu Vada",
+   "kn": "Medu Vada",
+   "te": "Medu Vada"
+  },
+  "meal_types": [
+   "breakfast",
+   "snack"
+  ],
+  "serving_unit": "1 piece",
+  "serving_grams": 50.0,
+  "calories": 160.0,
+  "protein_g": 4.0,
+  "carbs_g": 15.0,
+  "fat_g": 10.0,
+  "fibre_g": 1.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Shape urad dal batter into rings. Deep-fry until golden.",
+  "image": null
+ },
+ {
+  "id": "sambar",
+  "name": "Sambar",
+  "category": "curry",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "sambhar",
+   "kuzhambu",
+   "sambar"
+  ],
+  "regional_names": {
+   "ta": "சாம்பார்",
+   "ml": "സാമ്പാർ",
+   "kn": "ಸಾಂಬಾರ್",
+   "te": "సాంబార్"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 150.0,
+  "calories": 95.0,
+  "protein_g": 5.0,
+  "carbs_g": 12.0,
+  "fat_g": 3.0,
+  "fibre_g": 2.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Simmer toor dal with tamarind, vegetables and sambar masala.",
+  "image": null
+ },
+ {
+  "id": "coconut-chutney",
+  "name": "Coconut Chutney",
+  "category": "condiment",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "thengai chutney",
+   "kobbari pachadi",
+   "coconut chutney"
+  ],
+  "regional_names": {
+   "ta": "Coconut Chutney",
+   "ml": "Coconut Chutney",
+   "kn": "Coconut Chutney",
+   "te": "Coconut Chutney"
+  },
+  "meal_types": [
+   "breakfast",
+   "snack"
+  ],
+  "serving_unit": "2 tbsp",
+  "serving_grams": 30.0,
+  "calories": 68.0,
+  "protein_g": 1.2,
+  "carbs_g": 3.0,
+  "fat_g": 6.0,
+  "fibre_g": 1.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Grind fresh coconut with green chilli, roasted gram and mustard tempering.",
+  "image": null
+ },
+ {
+  "id": "upma",
+  "name": "Upma",
+  "category": "breakfast",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "uppuma",
+   "uppittu",
+   "upma",
+   "upma"
+  ],
+  "regional_names": {
+   "ta": "உப்புமா",
+   "ml": "ഉപ്പുമാവ്",
+   "kn": "ಉಪ್ಪಿಟ್ಟು",
+   "te": "ఉప్మా"
+  },
+  "meal_types": [
+   "breakfast",
+   "snack"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 150.0,
+  "calories": 210.0,
+  "protein_g": 5.0,
+  "carbs_g": 32.0,
+  "fat_g": 7.0,
+  "fibre_g": 2.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Roast semolina. Cook with tempered mustard, curry leaves, vegetables and water.",
+  "image": null
+ },
+ {
+  "id": "ven-pongal",
+  "name": "Ven Pongal",
+  "category": "breakfast",
+  "regions": [
+   "Tamil Nadu"
+  ],
+  "aliases": [
+   "khara pongal",
+   "pongal",
+   "ven pongal"
+  ],
+  "regional_names": {
+   "ta": "வெண் பொங்கல்",
+   "ml": "വെണ്പൊങ്ങൽ",
+   "kn": "ಖಾರ ಪೊಂಗಲ್",
+   "te": "వెన్న పొంగల్"
+  },
+  "meal_types": [
+   "breakfast"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 180.0,
+  "calories": 320.0,
+  "protein_g": 8.0,
+  "carbs_g": 42.0,
+  "fat_g": 12.0,
+  "fibre_g": 2.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook rice and moong dal with cumin, pepper and ghee tempering.",
+  "image": null
+ },
+ {
+  "id": "poha",
+  "name": "Poha",
+  "category": "breakfast",
+  "regions": [
+   "Andhra Pradesh",
+   "Telangana",
+   "Karnataka"
+  ],
+  "aliases": [
+   "pau bhaji",
+   "flattened rice",
+   "atukulu",
+   "poha"
+  ],
+  "regional_names": {
+   "ta": "Poha",
+   "ml": "Poha",
+   "kn": "Poha",
+   "te": "Poha"
+  },
+  "meal_types": [
+   "breakfast",
+   "snack"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 150.0,
+  "calories": 250.0,
+  "protein_g": 5.0,
+  "carbs_g": 38.0,
+  "fat_g": 9.0,
+  "fibre_g": 2.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Rinse flattened rice. Toss with onion, peanuts, turmeric and curry leaves.",
+  "image": null
+ },
+ {
+  "id": "pesarattu",
+  "name": "Pesarattu",
+  "category": "breakfast",
+  "regions": [
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "green gram dosa",
+   "pesara dosa",
+   "pesarattu"
+  ],
+  "regional_names": {
+   "ta": "Pesarattu",
+   "ml": "Pesarattu",
+   "kn": "Pesarattu",
+   "te": "Pesarattu"
+  },
+  "meal_types": [
+   "breakfast",
+   "snack"
+  ],
+  "serving_unit": "1 dosa",
+  "serving_grams": 100.0,
+  "calories": 210.0,
+  "protein_g": 10.0,
+  "carbs_g": 26.0,
+  "fat_g": 7.0,
+  "fibre_g": 3.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Grind whole green gram with ginger and green chilli. Cook like a dosa.",
+  "image": null
+ },
+ {
+  "id": "appam",
+  "name": "Appam",
+  "category": "breakfast",
+  "regions": [
+   "Kerala",
+   "Tamil Nadu"
+  ],
+  "aliases": [
+   "palappam",
+   "appom",
+   "appam"
+  ],
+  "regional_names": {
+   "ta": "ஆப்பம்",
+   "ml": "അപ്പം",
+   "kn": "ಅಪ್ಪಂ",
+   "te": "అప్పం"
+  },
+  "meal_types": [
+   "breakfast",
+   "dinner"
+  ],
+  "serving_unit": "1 piece",
+  "serving_grams": 60.0,
+  "calories": 100.0,
+  "protein_g": 1.8,
+  "carbs_g": 20.0,
+  "fat_g": 1.2,
+  "fibre_g": 0.8,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Ferment rice batter with coconut milk and yeast. Cook in an appachatti.",
+  "image": null
+ },
+ {
+  "id": "puttu",
+  "name": "Puttu",
+  "category": "breakfast",
+  "regions": [
+   "Kerala",
+   "Tamil Nadu"
+  ],
+  "aliases": [
+   "puttu",
+   "rice puttu",
+   "puttu"
+  ],
+  "regional_names": {
+   "ta": "புட்டு",
+   "ml": "പുട്ട്",
+   "kn": "ಪುಟ್ಟು",
+   "te": "పుట్టు"
+  },
+  "meal_types": [
+   "breakfast"
+  ],
+  "serving_unit": "1 serving",
+  "serving_grams": 150.0,
+  "calories": 270.0,
+  "protein_g": 5.0,
+  "carbs_g": 48.0,
+  "fat_g": 6.0,
+  "fibre_g": 4.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Steam layered rice flour and coconut in a puttu maker.",
+  "image": null
+ },
+ {
+  "id": "kadala-curry",
+  "name": "Kadala Curry",
+  "category": "curry",
+  "regions": [
+   "Kerala"
+  ],
+  "aliases": [
+   "chana curry",
+   "black chana curry",
+   "kadala curry"
+  ],
+  "regional_names": {
+   "ta": "கடலை கறி",
+   "ml": "കടല കറി",
+   "kn": "ಕಡಲೆ ಕಾಳು ಸಾರು",
+   "te": "శనగల కూర"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 150.0,
+  "calories": 210.0,
+  "protein_g": 9.0,
+  "carbs_g": 20.0,
+  "fat_g": 10.0,
+  "fibre_g": 6.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook black chickpeas with coconut, onion, tomato and curry masala.",
+  "image": null
+ },
+ {
+  "id": "steamed-rice",
+  "name": "Steamed Rice",
+  "category": "staple",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "cooked rice",
+   "white rice",
+   "sadam",
+   "annam",
+   "steamed rice"
+  ],
+  "regional_names": {
+   "ta": "Steamed Rice",
+   "ml": "Steamed Rice",
+   "kn": "Steamed Rice",
+   "te": "Steamed Rice"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 150.0,
+  "calories": 200.0,
+  "protein_g": 4.2,
+  "carbs_g": 44.0,
+  "fat_g": 0.4,
+  "fibre_g": 0.8,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Boil or steam milled rice until soft.",
+  "image": null
+ },
+ {
+  "id": "rasam",
+  "name": "Rasam",
+  "category": "soup",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "saaru",
+   "charu",
+   "rasam"
+  ],
+  "regional_names": {
+   "ta": "ரசம்",
+   "ml": "രസം",
+   "kn": "ರಸಂ",
+   "te": "రసం"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 150.0,
+  "calories": 60.0,
+  "protein_g": 2.5,
+  "carbs_g": 8.0,
+  "fat_g": 2.0,
+  "fibre_g": 1.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Simmer tamarind water with tomato, rasam powder and tempered spices.",
+  "image": null
+ },
+ {
+  "id": "avial",
+  "name": "Avial",
+  "category": "curry",
+  "regions": [
+   "Kerala",
+   "Tamil Nadu"
+  ],
+  "aliases": [
+   "aviyal",
+   "avial",
+   "avial"
+  ],
+  "regional_names": {
+   "ta": "அவியல்",
+   "ml": "അവിയൽ",
+   "kn": "ಅವಿಯಲ್",
+   "te": "అవియల్"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 150.0,
+  "calories": 165.0,
+  "protein_g": 3.5,
+  "carbs_g": 12.0,
+  "fat_g": 11.0,
+  "fibre_g": 4.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook mixed vegetables in coconut-cumin paste with curd and coconut oil.",
+  "image": null
+ },
+ {
+  "id": "cabbage-thoran",
+  "name": "Cabbage Thoran",
+  "category": "side",
+  "regions": [
+   "Kerala"
+  ],
+  "aliases": [
+   "thoran",
+   "cabbage poriyal",
+   "cabbage thoran"
+  ],
+  "regional_names": {
+   "ta": "Cabbage Thoran",
+   "ml": "Cabbage Thoran",
+   "kn": "Cabbage Thoran",
+   "te": "Cabbage Thoran"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 100.0,
+  "calories": 105.0,
+  "protein_g": 2.5,
+  "carbs_g": 8.0,
+  "fat_g": 7.0,
+  "fibre_g": 3.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Stir-fry cabbage with grated coconut, green chilli and mustard.",
+  "image": null
+ },
+ {
+  "id": "curd-rice",
+  "name": "Curd Rice",
+  "category": "rice",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "thayir sadam",
+   "majjige anna",
+   "perugu annam",
+   "curd rice"
+  ],
+  "regional_names": {
+   "ta": "தயிர் சாதம்",
+   "ml": "തൈര് സാദം",
+   "kn": "ಮೊಸರು ಅನ್ನ",
+   "te": "పెరుగు అన్నం"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 180.0,
+  "calories": 260.0,
+  "protein_g": 7.0,
+  "carbs_g": 42.0,
+  "fat_g": 7.0,
+  "fibre_g": 0.8,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Mix cooked rice with curd, tempered mustard, ginger and curry leaves.",
+  "image": null
+ },
+ {
+  "id": "lemon-rice",
+  "name": "Lemon Rice",
+  "category": "rice",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "chitranna",
+   "nimmakaya annam",
+   "lemon rice"
+  ],
+  "regional_names": {
+   "ta": "எலுமிச்சை சாதம்",
+   "ml": "നാരങ്ങ സാദം",
+   "kn": "ಚಿತ್ರಾನ್ನ",
+   "te": "నిమ్మకాయ అన్నం"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 180.0,
+  "calories": 310.0,
+  "protein_g": 5.5,
+  "carbs_g": 48.0,
+  "fat_g": 10.0,
+  "fibre_g": 1.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Toss rice with lemon juice, peanuts and turmeric tempering.",
+  "image": null
+ },
+ {
+  "id": "bisi-bele-bath",
+  "name": "Bisi Bele Bath",
+  "category": "rice",
+  "regions": [
+   "Karnataka"
+  ],
+  "aliases": [
+   "bisi bela bath",
+   "bisibelebath",
+   "bisi bele bath"
+  ],
+  "regional_names": {
+   "ta": "பிசிபேள பாத்",
+   "ml": "ബിസിബേലെ ബാത്ത്",
+   "kn": "ಬಿಸಿಬೇಳೆಬಾತ್",
+   "te": "బిసిబేలె బాత్"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 180.0,
+  "calories": 300.0,
+  "protein_g": 9.0,
+  "carbs_g": 48.0,
+  "fat_g": 8.0,
+  "fibre_g": 4.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook rice, dal and vegetables with bisi bele bath masala and tamarind.",
+  "image": null
+ },
+ {
+  "id": "vangi-bath",
+  "name": "Vangi Bath",
+  "category": "rice",
+  "regions": [
+   "Karnataka"
+  ],
+  "aliases": [
+   "brinjal rice",
+   "vaangi bath",
+   "vangi bath"
+  ],
+  "regional_names": {
+   "ta": "Vangi Bath",
+   "ml": "Vangi Bath",
+   "kn": "Vangi Bath",
+   "te": "Vangi Bath"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 180.0,
+  "calories": 290.0,
+  "protein_g": 6.0,
+  "carbs_g": 45.0,
+  "fat_g": 9.0,
+  "fibre_g": 3.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook rice with brinjal, vangi bath masala, peanuts and curry leaves.",
+  "image": null
+ },
+ {
+  "id": "pappu-charu",
+  "name": "Pappu Charu",
+  "category": "soup",
+  "regions": [
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "pappu charu",
+   "thatilo pappu",
+   "pappu charu"
+  ],
+  "regional_names": {
+   "ta": "பப்பு சாரு",
+   "ml": "പപ്പു ചാറു",
+   "kn": "ಪಪ್ಪು ಚಾರು",
+   "te": "పప్పు చారు"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 150.0,
+  "calories": 130.0,
+  "protein_g": 8.0,
+  "carbs_g": 15.0,
+  "fat_g": 4.0,
+  "fibre_g": 4.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Simmer toor dal with tamarind, tomato, green chilli and tempering.",
+  "image": null
+ },
+ {
+  "id": "gongura-pachadi",
+  "name": "Gongura Pachadi",
+  "category": "condiment",
+  "regions": [
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "sorrel chutney",
+   "pulicha keerai",
+   "gongura pachadi"
+  ],
+  "regional_names": {
+   "ta": "புளிச்ச கீரை",
+   "ml": "പുളിച്ചീര",
+   "kn": "ಗೊಂಗುರ ಪಚ್ಚಡಿ",
+   "te": "గోంగూర పచ్చడి"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "2 tbsp",
+  "serving_grams": 30.0,
+  "calories": 45.0,
+  "protein_g": 1.0,
+  "carbs_g": 4.0,
+  "fat_g": 2.5,
+  "fibre_g": 1.8,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook sorrel leaves with green chilli and garlic. Temper with mustard and oil.",
+  "image": null
+ },
+ {
+  "id": "chapati",
+  "name": "Chapati",
+  "category": "bread",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "roti",
+   "phulka",
+   "chapati"
+  ],
+  "regional_names": {
+   "ta": "Chapati",
+   "ml": "Chapati",
+   "kn": "Chapati",
+   "te": "Chapati"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 piece",
+  "serving_grams": 40.0,
+  "calories": 104.0,
+  "protein_g": 3.0,
+  "carbs_g": 18.0,
+  "fat_g": 2.0,
+  "fibre_g": 2.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Knead whole wheat flour with water. Cook on a hot tawa.",
+  "image": null
+ },
+ {
+  "id": "malabar-parotta",
+  "name": "Malabar Parotta",
+  "category": "bread",
+  "regions": [
+   "Kerala",
+   "Tamil Nadu"
+  ],
+  "aliases": [
+   "parotta",
+   "kerala parotta",
+   "malabar parotta"
+  ],
+  "regional_names": {
+   "ta": "பரோட்டா",
+   "ml": "പൊറോട്ട",
+   "kn": "ಪರೋಟ",
+   "te": "పరోటా"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 piece",
+  "serving_grams": 70.0,
+  "calories": 260.0,
+  "protein_g": 5.0,
+  "carbs_g": 34.0,
+  "fat_g": 12.0,
+  "fibre_g": 1.2,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Layer maida dough with oil. Coil, flatten and fry on a tawa.",
+  "image": null
+ },
+ {
+  "id": "idiyappam",
+  "name": "Idiyappam",
+  "category": "breakfast",
+  "regions": [
+   "Kerala",
+   "Tamil Nadu"
+  ],
+  "aliases": [
+   "string hoppers",
+   "noolappam",
+   "idiyappam"
+  ],
+  "regional_names": {
+   "ta": "இடியாப்பம்",
+   "ml": "ഇടിയപ്പം",
+   "kn": "ಇಡಿಯಪ್ಪಂ",
+   "te": "ఇడియప్పం"
+  },
+  "meal_types": [
+   "breakfast",
+   "dinner"
+  ],
+  "serving_unit": "2 pieces",
+  "serving_grams": 100.0,
+  "calories": 180.0,
+  "protein_g": 3.0,
+  "carbs_g": 40.0,
+  "fat_g": 0.8,
+  "fibre_g": 1.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Press steamed rice dough through a string-hopper mould. Steam briefly.",
+  "image": null
+ },
+ {
+  "id": "chicken-curry",
+  "name": "Chicken Curry",
+  "category": "curry",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "kozhi curry",
+   "kodi kura",
+   "chicken curry"
+  ],
+  "regional_names": {
+   "ta": "Chicken Curry",
+   "ml": "Chicken Curry",
+   "kn": "Chicken Curry",
+   "te": "Chicken Curry"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 200.0,
+  "calories": 290.0,
+  "protein_g": 26.0,
+  "carbs_g": 8.0,
+  "fat_g": 17.0,
+  "fibre_g": 1.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook chicken with onion, tomato, ginger, garlic and regional spices.",
+  "image": null
+ },
+ {
+  "id": "kerala-fish-curry",
+  "name": "Kerala Fish Curry",
+  "category": "curry",
+  "regions": [
+   "Kerala"
+  ],
+  "aliases": [
+   "meen curry",
+   "fish curry",
+   "kerala fish curry"
+  ],
+  "regional_names": {
+   "ta": "Kerala Fish Curry",
+   "ml": "Kerala Fish Curry",
+   "kn": "Kerala Fish Curry",
+   "te": "Kerala Fish Curry"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 200.0,
+  "calories": 240.0,
+  "protein_g": 24.0,
+  "carbs_g": 7.0,
+  "fat_g": 13.0,
+  "fibre_g": 1.2,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Simmer fish in coconut milk, kudampuli and spices.",
+  "image": null
+ },
+ {
+  "id": "chettinad-chicken",
+  "name": "Chettinad Chicken",
+  "category": "curry",
+  "regions": [
+   "Tamil Nadu"
+  ],
+  "aliases": [
+   "chettinad kozhi",
+   "chettinad chicken"
+  ],
+  "regional_names": {
+   "ta": "Chettinad Chicken",
+   "ml": "Chettinad Chicken",
+   "kn": "Chettinad Chicken",
+   "te": "Chettinad Chicken"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 200.0,
+  "calories": 310.0,
+  "protein_g": 27.0,
+  "carbs_g": 9.0,
+  "fat_g": 18.0,
+  "fibre_g": 2.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook chicken with roasted Chettinad spice blend and coconut.",
+  "image": null
+ },
+ {
+  "id": "chicken-biryani",
+  "name": "Chicken Biryani",
+  "category": "rice",
+  "regions": [
+   "Andhra Pradesh",
+   "Telangana",
+   "Tamil Nadu",
+   "Karnataka"
+  ],
+  "aliases": [
+   "hyderabadi biryani",
+   "murgh biryani",
+   "chicken biryani"
+  ],
+  "regional_names": {
+   "ta": "Chicken Biryani",
+   "ml": "Chicken Biryani",
+   "kn": "Chicken Biryani",
+   "te": "Chicken Biryani"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 plate",
+  "serving_grams": 350.0,
+  "calories": 620.0,
+  "protein_g": 32.0,
+  "carbs_g": 78.0,
+  "fat_g": 20.0,
+  "fibre_g": 3.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Layer marinated chicken and par-boiled basmati rice. Dum-cook with saffron and herbs.",
+  "image": null
+ },
+ {
+  "id": "veg-biryani",
+  "name": "Vegetable Biryani",
+  "category": "rice",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "veg biryani",
+   "vegetable dum biryani",
+   "vegetable biryani"
+  ],
+  "regional_names": {
+   "ta": "Vegetable Biryani",
+   "ml": "Vegetable Biryani",
+   "kn": "Vegetable Biryani",
+   "te": "Vegetable Biryani"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 plate",
+  "serving_grams": 300.0,
+  "calories": 480.0,
+  "protein_g": 11.0,
+  "carbs_g": 72.0,
+  "fat_g": 16.0,
+  "fibre_g": 5.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Layer vegetables and par-boiled rice with biryani masala. Dum-cook.",
+  "image": null
+ },
+ {
+  "id": "curd",
+  "name": "Curd",
+  "category": "dairy",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "yogurt",
+   "dahi",
+   "thayir",
+   "mosaru",
+   "perugu",
+   "curd"
+  ],
+  "regional_names": {
+   "ta": "Curd",
+   "ml": "Curd",
+   "kn": "Curd",
+   "te": "Curd"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner",
+   "snack"
+  ],
+  "serving_unit": "1 cup",
+  "serving_grams": 150.0,
+  "calories": 90.0,
+  "protein_g": 5.0,
+  "carbs_g": 7.0,
+  "fat_g": 5.0,
+  "fibre_g": 0.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Ferment boiled milk with a starter culture.",
+  "image": null
+ },
+ {
+  "id": "papad",
+  "name": "Papad",
+  "category": "side",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "papadum",
+   "appalam",
+   "papad"
+  ],
+  "regional_names": {
+   "ta": "Papad",
+   "ml": "Papad",
+   "kn": "Papad",
+   "te": "Papad"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 piece",
+  "serving_grams": 12.0,
+  "calories": 45.0,
+  "protein_g": 1.8,
+  "carbs_g": 6.0,
+  "fat_g": 1.6,
+  "fibre_g": 0.8,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Roast or fry thin lentil wafers.",
+  "image": null
+ },
+ {
+  "id": "masala-vada",
+  "name": "Masala Vada",
+  "category": "snack",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "chana dal vada",
+   "paruppu vadai",
+   "masala vada"
+  ],
+  "regional_names": {
+   "ta": "Masala Vada",
+   "ml": "Masala Vada",
+   "kn": "Masala Vada",
+   "te": "Masala Vada"
+  },
+  "meal_types": [
+   "snack"
+  ],
+  "serving_unit": "1 piece",
+  "serving_grams": 45.0,
+  "calories": 130.0,
+  "protein_g": 4.0,
+  "carbs_g": 12.0,
+  "fat_g": 7.5,
+  "fibre_g": 2.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Coarsely grind chana dal with onion, fennel and curry leaves. Fry until crisp.",
+  "image": null
+ },
+ {
+  "id": "punugulu",
+  "name": "Punugulu",
+  "category": "snack",
+  "regions": [
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "punukulu",
+   "uddu bonda",
+   "punugulu"
+  ],
+  "regional_names": {
+   "ta": "Punugulu",
+   "ml": "Punugulu",
+   "kn": "Punugulu",
+   "te": "Punugulu"
+  },
+  "meal_types": [
+   "snack"
+  ],
+  "serving_unit": "6 pieces",
+  "serving_grams": 100.0,
+  "calories": 230.0,
+  "protein_g": 6.0,
+  "carbs_g": 30.0,
+  "fat_g": 10.0,
+  "fibre_g": 2.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Fry small spoonfuls of fermented idli-dosa batter.",
+  "image": null
+ },
+ {
+  "id": "mirchi-bajji",
+  "name": "Mirchi Bajji",
+  "category": "snack",
+  "regions": [
+   "Andhra Pradesh",
+   "Telangana",
+   "Tamil Nadu"
+  ],
+  "aliases": [
+   "mirapakaya bajji",
+   "chilli bajji",
+   "mirchi bajji"
+  ],
+  "regional_names": {
+   "ta": "Mirchi Bajji",
+   "ml": "Mirchi Bajji",
+   "kn": "Mirchi Bajji",
+   "te": "Mirchi Bajji"
+  },
+  "meal_types": [
+   "snack"
+  ],
+  "serving_unit": "1 piece",
+  "serving_grams": 60.0,
+  "calories": 150.0,
+  "protein_g": 3.0,
+  "carbs_g": 16.0,
+  "fat_g": 8.5,
+  "fibre_g": 2.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Dip slit green chillies in gram flour batter. Deep-fry.",
+  "image": null
+ },
+ {
+  "id": "bonda",
+  "name": "Bonda",
+  "category": "snack",
+  "regions": [
+   "Tamil Nadu",
+   "Karnataka",
+   "Andhra Pradesh"
+  ],
+  "aliases": [
+   "aloo bonda",
+   "batata vada",
+   "bonda"
+  ],
+  "regional_names": {
+   "ta": "Bonda",
+   "ml": "Bonda",
+   "kn": "Bonda",
+   "te": "Bonda"
+  },
+  "meal_types": [
+   "snack"
+  ],
+  "serving_unit": "1 piece",
+  "serving_grams": 50.0,
+  "calories": 150.0,
+  "protein_g": 3.5,
+  "carbs_g": 18.0,
+  "fat_g": 7.5,
+  "fibre_g": 1.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Wrap spiced potato filling in gram flour batter. Deep-fry.",
+  "image": null
+ },
+ {
+  "id": "banana-chips",
+  "name": "Banana Chips",
+  "category": "snack",
+  "regions": [
+   "Kerala",
+   "Tamil Nadu"
+  ],
+  "aliases": [
+   "upperi",
+   "vaazhakkai chips",
+   "banana chips"
+  ],
+  "regional_names": {
+   "ta": "Banana Chips",
+   "ml": "Banana Chips",
+   "kn": "Banana Chips",
+   "te": "Banana Chips"
+  },
+  "meal_types": [
+   "snack"
+  ],
+  "serving_unit": "30 g",
+  "serving_grams": 30.0,
+  "calories": 160.0,
+  "protein_g": 1.0,
+  "carbs_g": 18.0,
+  "fat_g": 9.5,
+  "fibre_g": 2.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Slice raw nendran banana thinly. Fry in coconut oil and salt.",
+  "image": null
+ },
+ {
+  "id": "murukku",
+  "name": "Murukku",
+  "category": "snack",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh"
+  ],
+  "aliases": [
+   "chakli",
+   "muruku",
+   "murukku"
+  ],
+  "regional_names": {
+   "ta": "Murukku",
+   "ml": "Murukku",
+   "kn": "Murukku",
+   "te": "Murukku"
+  },
+  "meal_types": [
+   "snack"
+  ],
+  "serving_unit": "30 g",
+  "serving_grams": 30.0,
+  "calories": 140.0,
+  "protein_g": 2.5,
+  "carbs_g": 18.0,
+  "fat_g": 6.5,
+  "fibre_g": 1.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Knead rice flour, urad flour and sesame. Pipe into spirals and fry.",
+  "image": null
+ },
+ {
+  "id": "kerala-mixture",
+  "name": "Kerala Mixture",
+  "category": "snack",
+  "regions": [
+   "Kerala"
+  ],
+  "aliases": [
+   "mixture",
+   "avu mixture",
+   "kerala mixture"
+  ],
+  "regional_names": {
+   "ta": "Kerala Mixture",
+   "ml": "Kerala Mixture",
+   "kn": "Kerala Mixture",
+   "te": "Kerala Mixture"
+  },
+  "meal_types": [
+   "snack"
+  ],
+  "serving_unit": "30 g",
+  "serving_grams": 30.0,
+  "calories": 145.0,
+  "protein_g": 3.5,
+  "carbs_g": 17.0,
+  "fat_g": 7.0,
+  "fibre_g": 2.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Toss fried sev, peanuts, curry leaves and spices.",
+  "image": null
+ },
+ {
+  "id": "semiya-payasam",
+  "name": "Semiya Payasam",
+  "category": "dessert",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "seviyan kheer",
+   "payasam",
+   "semiya payasam"
+  ],
+  "regional_names": {
+   "ta": "பாயாசம்",
+   "ml": "പായസം",
+   "kn": "ಪಾಯಸ",
+   "te": "పాయసం"
+  },
+  "meal_types": [
+   "snack"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 150.0,
+  "calories": 280.0,
+  "protein_g": 6.0,
+  "carbs_g": 45.0,
+  "fat_g": 8.0,
+  "fibre_g": 1.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Simmer roasted vermicelli in milk with sugar, cardamom and nuts.",
+  "image": null
+ },
+ {
+  "id": "rava-kesari",
+  "name": "Rava Kesari",
+  "category": "dessert",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "kesari",
+   "kesari bath",
+   "sheera",
+   "rava kesari"
+  ],
+  "regional_names": {
+   "ta": "கேசரி",
+   "ml": "കേസരി",
+   "kn": "ಕೇಸರಿ ಬಾತ್",
+   "te": "కేసరి"
+  },
+  "meal_types": [
+   "snack"
+  ],
+  "serving_unit": "1 piece",
+  "serving_grams": 80.0,
+  "calories": 260.0,
+  "protein_g": 3.0,
+  "carbs_g": 42.0,
+  "fat_g": 9.0,
+  "fibre_g": 1.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Roast semolina. Cook with sugar, ghee, saffron and cashews.",
+  "image": null
+ },
+ {
+  "id": "mysore-pak",
+  "name": "Mysore Pak",
+  "category": "dessert",
+  "regions": [
+   "Karnataka"
+  ],
+  "aliases": [
+   "mysurpa",
+   "mysore pak"
+  ],
+  "regional_names": {
+   "ta": "Mysore Pak",
+   "ml": "Mysore Pak",
+   "kn": "Mysore Pak",
+   "te": "Mysore Pak"
+  },
+  "meal_types": [
+   "snack"
+  ],
+  "serving_unit": "1 piece",
+  "serving_grams": 40.0,
+  "calories": 210.0,
+  "protein_g": 2.5,
+  "carbs_g": 24.0,
+  "fat_g": 12.0,
+  "fibre_g": 0.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook gram flour, ghee and sugar syrup until set. Cut into pieces.",
+  "image": null
+ },
+ {
+  "id": "filter-coffee",
+  "name": "Filter Coffee",
+  "category": "beverage",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "kaapi",
+   "coffee",
+   "filter coffee"
+  ],
+  "regional_names": {
+   "ta": "பில்டர் காபி",
+   "ml": "ഫിൽട്ടർ കോഫി",
+   "kn": "ಫಿಲ್ಟರ್ ಕಾಫಿ",
+   "te": "ఫిల్టర్ కాఫీ"
+  },
+  "meal_types": [
+   "beverage"
+  ],
+  "serving_unit": "1 cup",
+  "serving_grams": 150.0,
+  "calories": 80.0,
+  "protein_g": 3.0,
+  "carbs_g": 9.0,
+  "fat_g": 3.5,
+  "fibre_g": 0.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Brew decoction in a filter. Mix with hot milk and sugar.",
+  "image": null
+ },
+ {
+  "id": "masala-chai",
+  "name": "Masala Chai",
+  "category": "beverage",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "tea",
+   "chaya",
+   "chai",
+   "masala chai"
+  ],
+  "regional_names": {
+   "ta": "மசால் டீ",
+   "ml": "മസാല ചായ",
+   "kn": "ಮಸಾಲ ಚಹಾ",
+   "te": "మసాలా టీ"
+  },
+  "meal_types": [
+   "beverage"
+  ],
+  "serving_unit": "1 cup",
+  "serving_grams": 150.0,
+  "calories": 70.0,
+  "protein_g": 2.5,
+  "carbs_g": 9.0,
+  "fat_g": 2.8,
+  "fibre_g": 0.2,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Boil tea leaves with milk, ginger, cardamom and sugar.",
+  "image": null
+ },
+ {
+  "id": "buttermilk",
+  "name": "Buttermilk",
+  "category": "beverage",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "chaas",
+   "neer mor",
+   "masala majjige",
+   "buttermilk"
+  ],
+  "regional_names": {
+   "ta": "நீர் மோர்",
+   "ml": "സംഭാരം",
+   "kn": "ಮಜ್ಜಿಗೆ",
+   "te": "మజ్జిగ"
+  },
+  "meal_types": [
+   "beverage"
+  ],
+  "serving_unit": "1 glass",
+  "serving_grams": 200.0,
+  "calories": 40.0,
+  "protein_g": 3.0,
+  "carbs_g": 4.5,
+  "fat_g": 1.2,
+  "fibre_g": 0.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Blend curd with water, salt, ginger and curry leaves.",
+  "image": null
+ },
+ {
+  "id": "tender-coconut-water",
+  "name": "Tender Coconut Water",
+  "category": "beverage",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "coconut water",
+   "elaneer",
+   "tender coconut water"
+  ],
+  "regional_names": {
+   "ta": "Tender Coconut Water",
+   "ml": "Tender Coconut Water",
+   "kn": "Tender Coconut Water",
+   "te": "Tender Coconut Water"
+  },
+  "meal_types": [
+   "beverage"
+  ],
+  "serving_unit": "1 glass",
+  "serving_grams": 250.0,
+  "calories": 46.0,
+  "protein_g": 0.5,
+  "carbs_g": 10.0,
+  "fat_g": 0.2,
+  "fibre_g": 0.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Serve fresh from a tender coconut.",
+  "image": null
+ },
+ {
+  "id": "lime-juice",
+  "name": "Lime Juice",
+  "category": "beverage",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "nimbu pani",
+   "sharbat",
+   "lime juice"
+  ],
+  "regional_names": {
+   "ta": "Lime Juice",
+   "ml": "Lime Juice",
+   "kn": "Lime Juice",
+   "te": "Lime Juice"
+  },
+  "meal_types": [
+   "beverage"
+  ],
+  "serving_unit": "1 glass",
+  "serving_grams": 200.0,
+  "calories": 45.0,
+  "protein_g": 0.2,
+  "carbs_g": 11.0,
+  "fat_g": 0.1,
+  "fibre_g": 0.2,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Mix lime juice, water, sugar or salt and ice.",
+  "image": null
+ },
+ {
+  "id": "mango-lassi",
+  "name": "Mango Lassi",
+  "category": "beverage",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "lassi",
+   "aam lassi",
+   "mango lassi"
+  ],
+  "regional_names": {
+   "ta": "Mango Lassi",
+   "ml": "Mango Lassi",
+   "kn": "Mango Lassi",
+   "te": "Mango Lassi"
+  },
+  "meal_types": [
+   "beverage"
+  ],
+  "serving_unit": "1 glass",
+  "serving_grams": 200.0,
+  "calories": 160.0,
+  "protein_g": 4.0,
+  "carbs_g": 28.0,
+  "fat_g": 4.0,
+  "fibre_g": 1.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Blend curd, mango pulp, sugar and cardamom.",
+  "image": null
+ },
+ {
+  "id": "whole-wheat-bread",
+  "name": "Whole Wheat Bread",
+  "category": "packaged",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "bread",
+   "toast",
+   "whole wheat bread"
+  ],
+  "regional_names": {
+   "ta": "Whole Wheat Bread",
+   "ml": "Whole Wheat Bread",
+   "kn": "Whole Wheat Bread",
+   "te": "Whole Wheat Bread"
+  },
+  "meal_types": [
+   "breakfast"
+  ],
+  "serving_unit": "2 slices",
+  "serving_grams": 60.0,
+  "calories": 150.0,
+  "protein_g": 6.0,
+  "carbs_g": 28.0,
+  "fat_g": 2.0,
+  "fibre_g": 4.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Packaged whole wheat sandwich bread.",
+  "image": null
+ },
+ {
+  "id": "instant-oats",
+  "name": "Instant Oats",
+  "category": "packaged",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "oats porridge",
+   "masala oats",
+   "instant oats"
+  ],
+  "regional_names": {
+   "ta": "Instant Oats",
+   "ml": "Instant Oats",
+   "kn": "Instant Oats",
+   "te": "Instant Oats"
+  },
+  "meal_types": [
+   "breakfast"
+  ],
+  "serving_unit": "1 packet",
+  "serving_grams": 40.0,
+  "calories": 150.0,
+  "protein_g": 5.0,
+  "carbs_g": 27.0,
+  "fat_g": 3.0,
+  "fibre_g": 4.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook the packet with hot water or milk as directed.",
+  "image": null
+ },
+ {
+  "id": "toned-milk",
+  "name": "Toned Milk",
+  "category": "packaged",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "milk",
+   "paal",
+   "haalu",
+   "toned milk"
+  ],
+  "regional_names": {
+   "ta": "Toned Milk",
+   "ml": "Toned Milk",
+   "kn": "Toned Milk",
+   "te": "Toned Milk"
+  },
+  "meal_types": [
+   "breakfast",
+   "snack",
+   "beverage"
+  ],
+  "serving_unit": "1 glass",
+  "serving_grams": 200.0,
+  "calories": 116.0,
+  "protein_g": 6.6,
+  "carbs_g": 9.6,
+  "fat_g": 6.0,
+  "fibre_g": 0.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Pasteurised toned milk.",
+  "image": null
+ },
+ {
+  "id": "marie-biscuits",
+  "name": "Marie Biscuits",
+  "category": "packaged",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "biscuits",
+   "tea biscuits",
+   "marie biscuits"
+  ],
+  "regional_names": {
+   "ta": "Marie Biscuits",
+   "ml": "Marie Biscuits",
+   "kn": "Marie Biscuits",
+   "te": "Marie Biscuits"
+  },
+  "meal_types": [
+   "snack"
+  ],
+  "serving_unit": "3 biscuits",
+  "serving_grams": 24.0,
+  "calories": 110.0,
+  "protein_g": 1.8,
+  "carbs_g": 18.0,
+  "fat_g": 3.2,
+  "fibre_g": 0.6,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Packaged tea-time biscuits.",
+  "image": null
+ },
+ {
+  "id": "veg-fried-rice",
+  "name": "Vegetable Fried Rice",
+  "category": "rice",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "fried rice",
+   "veg rice",
+   "vegetable fried rice"
+  ],
+  "regional_names": {
+   "ta": "Vegetable Fried Rice",
+   "ml": "Vegetable Fried Rice",
+   "kn": "Vegetable Fried Rice",
+   "te": "Vegetable Fried Rice"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 plate",
+  "serving_grams": 300.0,
+  "calories": 420.0,
+  "protein_g": 9.0,
+  "carbs_g": 66.0,
+  "fat_g": 14.0,
+  "fibre_g": 4.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Stir-fry cooked rice with vegetables, soy sauce and pepper.",
+  "image": null
+ },
+ {
+  "id": "egg-curry",
+  "name": "Egg Curry",
+  "category": "curry",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "anda curry",
+   "muttai kuzhambu",
+   "egg curry"
+  ],
+  "regional_names": {
+   "ta": "Egg Curry",
+   "ml": "Egg Curry",
+   "kn": "Egg Curry",
+   "te": "Egg Curry"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 200.0,
+  "calories": 260.0,
+  "protein_g": 14.0,
+  "carbs_g": 8.0,
+  "fat_g": 18.0,
+  "fibre_g": 1.5,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Simmer boiled eggs in onion-tomato masala.",
+  "image": null
+ },
+ {
+  "id": "dal-tadka",
+  "name": "Dal Tadka",
+  "category": "curry",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "dal fry",
+   "toor dal",
+   "dal tadka"
+  ],
+  "regional_names": {
+   "ta": "Dal Tadka",
+   "ml": "Dal Tadka",
+   "kn": "Dal Tadka",
+   "te": "Dal Tadka"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 180.0,
+  "calories": 180.0,
+  "protein_g": 10.0,
+  "carbs_g": 22.0,
+  "fat_g": 6.0,
+  "fibre_g": 5.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook toor dal. Add cumin, garlic and chilli tempering.",
+  "image": null
+ },
+ {
+  "id": "tomato-rice",
+  "name": "Tomato Rice",
+  "category": "rice",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "thakkali sadam",
+   "tomato bath",
+   "tomato rice"
+  ],
+  "regional_names": {
+   "ta": "Tomato Rice",
+   "ml": "Tomato Rice",
+   "kn": "Tomato Rice",
+   "te": "Tomato Rice"
+  },
+  "meal_types": [
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 180.0,
+  "calories": 300.0,
+  "protein_g": 5.5,
+  "carbs_g": 47.0,
+  "fat_g": 10.0,
+  "fibre_g": 2.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook rice with tomato masala, curry leaves and peanuts.",
+  "image": null
+ },
+ {
+  "id": "puliyogare",
+  "name": "Puliyogare",
+  "category": "rice",
+  "regions": [
+   "Karnataka",
+   "Tamil Nadu"
+  ],
+  "aliases": [
+   "tamarind rice",
+   "pulihora",
+   "puliyogare"
+  ],
+  "regional_names": {
+   "ta": "Puliyogare",
+   "ml": "Puliyogare",
+   "kn": "Puliyogare",
+   "te": "Puliyogare"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 180.0,
+  "calories": 290.0,
+  "protein_g": 5.0,
+  "carbs_g": 46.0,
+  "fat_g": 10.0,
+  "fibre_g": 3.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Mix rice with tamarind paste, peanuts and tempering.",
+  "image": null
+ },
+ {
+  "id": "ragi-mudde",
+  "name": "Ragi Mudde",
+  "category": "staple",
+  "regions": [
+   "Karnataka"
+  ],
+  "aliases": [
+   "finger millet ball",
+   "ragi ball",
+   "ragi mudde"
+  ],
+  "regional_names": {
+   "ta": "Ragi Mudde",
+   "ml": "Ragi Mudde",
+   "kn": "Ragi Mudde",
+   "te": "Ragi Mudde"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 ball",
+  "serving_grams": 150.0,
+  "calories": 180.0,
+  "protein_g": 4.0,
+  "carbs_g": 38.0,
+  "fat_g": 1.0,
+  "fibre_g": 5.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Cook finger millet flour in water until firm. Shape into balls.",
+  "image": null
+ },
+ {
+  "id": "kerala-veg-stew",
+  "name": "Kerala Vegetable Stew",
+  "category": "curry",
+  "regions": [
+   "Kerala"
+  ],
+  "aliases": [
+   "ishtu",
+   "veg stew",
+   "kerala vegetable stew"
+  ],
+  "regional_names": {
+   "ta": "Kerala Vegetable Stew",
+   "ml": "Kerala Vegetable Stew",
+   "kn": "Kerala Vegetable Stew",
+   "te": "Kerala Vegetable Stew"
+  },
+  "meal_types": [
+   "breakfast",
+   "lunch",
+   "dinner"
+  ],
+  "serving_unit": "1 bowl",
+  "serving_grams": 200.0,
+  "calories": 190.0,
+  "protein_g": 3.5,
+  "carbs_g": 14.0,
+  "fat_g": 13.0,
+  "fibre_g": 3.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Simmer vegetables in coconut milk with ginger, green chilli and whole spices.",
+  "image": null
+ },
+ {
+  "id": "chicken-65",
+  "name": "Chicken 65",
+  "category": "starter",
+  "regions": [
+   "Tamil Nadu",
+   "Kerala",
+   "Karnataka",
+   "Andhra Pradesh",
+   "Telangana"
+  ],
+  "aliases": [
+   "chicken sixty five",
+   "chicken 65"
+  ],
+  "regional_names": {
+   "ta": "Chicken 65",
+   "ml": "Chicken 65",
+   "kn": "Chicken 65",
+   "te": "Chicken 65"
+  },
+  "meal_types": [
+   "snack",
+   "dinner"
+  ],
+  "serving_unit": "100 g",
+  "serving_grams": 100.0,
+  "calories": 280.0,
+  "protein_g": 22.0,
+  "carbs_g": 14.0,
+  "fat_g": 15.0,
+  "fibre_g": 1.0,
+  "source": "AURA prototype estimate (reference ranges: ICMR-NIN IFCT 2017; USDA FoodData Central)",
+  "source_url": "https://www.nin.res.in/",
+  "confidence": "estimate",
+  "recipe": "Marinate chicken with chilli, ginger and curd. Deep-fry and toss with curry leaves.",
+  "image": null
+ }
+]

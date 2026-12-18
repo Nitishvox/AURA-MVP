@@ -1,0 +1,21 @@
+{
+  "id": "who-2020-physical-activity",
+  "title": "WHO guidelines on physical activity and sedentary behaviour",
+  "publisher": "World Health Organization",
+  "publication_date": "2020-11-25",
+  "version": "2020",
+  "applicable_age_group": "Adults 18-64 years (general population guidance, not a personal medical prescription)",
+  "source_url": "https://www.who.int/publications/i/item/9789240015128",
+  "recommendations": [
+    "Adults should do 150-300 minutes of moderate-intensity aerobic physical activity each week, or 75-150 minutes of vigorous-intensity activity, or an equivalent combination.",
+    "Adults should do muscle-strengthening activities at least 2 days each week.",
+    "Limit sedentary time and replace it with activity of any intensity.",
+    "Some activity is better than none. People who are not yet active can start small and build up."
+  ],
+  "safety_notes": [
+    "This is general population guidance. It is not a diagnosis or an individual prescription.",
+    "Respect illness, injury, disability, recovery and clinician restrictions.",
+    "AURA must not shame a user for missed activity or low activity.",
+    "Missing logs mean missing data, not proven inactivity."
+  ]
+}

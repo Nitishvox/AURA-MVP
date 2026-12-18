@@ -1,0 +1,32 @@
+# Architecture overview
+
+## Repository layout
+```
+android/     Kotlin + Jetpack Compose app (multi-module: app, core/*, feature/*)
+backend/     FastAPI + SQLite service, SQL migrations, pytest suite
+rust/        Cargo workspace: aura-core, compression, data-processing, storage-utils
+data/        Food catalogue, recipes, health references, migrations placeholder
+specs/       Spec-driven development documents 001–014
+docs/        Run guide, architecture, security notes
+infrastructure/ Deployment helper files (see backend/Dockerfile, docker-compose.yml)
+scripts/     Catalog builders and module scaffolding helpers
+```
+
+## Request flow
+1. Android `AuraViewModel` sends a message to `POST /api/v1/assistant/message` with a bearer token and idempotency key.
+2. `Supervisor` chooses local rules (no active Groq key) or the Groq GPT-OSS-120B LLM path, proposes typed tool calls, and executes them through the Tool Gateway.
+3. The gateway validates arguments, checks permissions, enforces idempotency, writes within a transaction and records audit logs.
+4. The response contains `reply`, `session_id`, `mode`, `model`, `ai_configured`, `notice` and `actions`. Android mirrors successful actions into Room with `synced = 1`.
+5. Manual and offline records stay `synced = 0` until `SyncManager` pushes them through `POST /api/v1/sync/push`. The server accepts only the six allow-listed log/task tables and returns per-item receipts.
+
+## Local-first fallback
+If the user is not signed in, or the server is unreachable/errors, `LocalAssistant` parses text locally and writes to Room. This covers water, food catalogue matches, study, exercise, sleep, task add/complete and day summaries, and respects hydration restrictions. A notice is attached to the assistant message when the server failed.
+
+## Security boundaries
+- Android never holds provider API keys. It stores only the session token/email/name in Keystore-backed AES-GCM storage.
+- Backend encrypts provider keys in `api_credentials` and returns masked hints only.
+- TTS resolves the active Inworld vault slot first, then server env; failures fall back to device TTS.
+- Health values are not written to ordinary logs; raw TTS text and voice audio are not stored.
+
+## Known limits
+The Rust crates are not yet bridged to Android. Web search uses provider adapters with caching; research needs a signed-in account and either Tavily or the DuckDuckGo HTML endpoint. No streaming, embeddings, Health Connect, hydration reminders or photo food logging exists yet.

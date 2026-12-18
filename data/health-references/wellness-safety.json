@@ -1,0 +1,32 @@
+{
+  "hydration": {
+    "principle": "There is no single universal water target. AURA uses a user-editable goal and never pushes excessive intake.",
+    "safety_notes": [
+      "Respect sleep and quiet hours for reminders.",
+      "A clinician-prescribed fluid restriction overrides the default goal.",
+      "Distinguish total fluid intake from plain water.",
+      "Do not recommend rapid high-volume water intake."
+    ]
+  },
+  "sleep": {
+    "principle": "AURA records self-reported sleep and consented Health Connect records only.",
+    "safety_notes": [
+      "Do not diagnose sleep disorders.",
+      "Do not infer sleep stages from data that does not contain stages.",
+      "Show trends only when enough data exists."
+    ]
+  },
+  "food": {
+    "principle": "Nutrition values in the prototype catalogue are rounded estimates for reference ranges.",
+    "references": [
+      "ICMR-NIN Indian Food Composition Tables (IFCT) 2017",
+      "USDA FoodData Central",
+      "Open Food Facts (packaged products, when integrated)"
+    ],
+    "safety_notes": [
+      "Never present estimated values as exact.",
+      "Allow the user to correct AI-generated food entries.",
+      "Show source attribution and confidence for every food item."
+    ]
+  }
+}

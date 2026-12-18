@@ -1,0 +1,46 @@
+[
+  {
+    "id": "recipe-sambar",
+    "food_item_id": "sambar",
+    "name": "Home-style Sambar",
+    "servings": 4,
+    "instructions": "Pressure-cook 1 cup toor dal with turmeric. Boil tamarind extract with chopped vegetables and sambar powder. Add cooked dal, simmer 8 minutes, and finish with mustard, curry leaves and asafoetida tempering.",
+    "source": "AURA prototype home recipe",
+    "ingredients": [
+      {"name": "toor dal", "grams": 120, "note": "rinsed"},
+      {"name": "mixed vegetables", "grams": 250, "note": "drumstick, pumpkin, carrot"},
+      {"name": "tamarind extract", "grams": 40, "note": "strained"},
+      {"name": "sambar powder", "grams": 20, "note": "adjust to taste"},
+      {"name": "oil", "grams": 10, "note": "for tempering"}
+    ]
+  },
+  {
+    "id": "recipe-idli",
+    "food_item_id": "idli",
+    "name": "Idli Batter",
+    "servings": 4,
+    "instructions": "Soak 2 cups rice and 1 cup urad dal separately for 5 hours. Grind urad dal fluffy and rice slightly coarse. Mix with salt and ferment 8-10 hours in a warm place. Steam in idli moulds for 10-12 minutes.",
+    "source": "AURA prototype home recipe",
+    "ingredients": [
+      {"name": "raw rice", "grams": 400, "note": "idli rice"},
+      {"name": "urad dal", "grams": 200, "note": "whole or split"},
+      {"name": "salt", "grams": 8, "note": "to taste"},
+      {"name": "water", "grams": 600, "note": "for grinding"}
+    ]
+  },
+  {
+    "id": "recipe-veg-biryani",
+    "food_item_id": "veg-biryani",
+    "name": "Quick Vegetable Dum Biryani",
+    "servings": 3,
+    "instructions": "Par-boil basmati rice with whole spices. Saute onion, ginger-garlic paste and mixed vegetables with biryani masala and curd. Layer rice and vegetables, add mint and fried onion, and dum-cook on low heat for 15 minutes.",
+    "source": "AURA prototype home recipe",
+    "ingredients": [
+      {"name": "basmati rice", "grams": 300, "note": "rinsed and soaked 20 minutes"},
+      {"name": "mixed vegetables", "grams": 300, "note": "beans, carrot, peas, potato"},
+      {"name": "curd", "grams": 80, "note": "whisked"},
+      {"name": "biryani masala", "grams": 20, "note": "adjust to taste"},
+      {"name": "oil or ghee", "grams": 30, "note": "for cooking"}
+    ]
+  }
+]

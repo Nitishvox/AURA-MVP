@@ -1,0 +1,40 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+backend/aura.db
+backend/aura.db-*
+
+# Rust
+rust/target/
+
+# Android / Gradle
+android/.gradle/
+android/.kotlin/
+*.log
+android/build/
+android/**/build/
+android/local.properties
+android/.idea/
+android/*.iml
+*.apk
+*.aab
+# Keep the downloadable debug build in releases/
+!releases/*.apk
+captures/
+.cxx/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
